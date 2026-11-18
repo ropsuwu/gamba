@@ -1,9 +1,12 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
+using Mono.Cecil.Cil;
 
 public class spin : MonoBehaviour
 {
     float[] angles = {12.2f, 34.7f, 57.2f, 79.7f, 102.2f, 124.7f, 147.2f, 169.7f, 192.2f, 214.7f, 237.2f, 259.7f, 282.2f, 304.7f, 327.2f, 349.7f };
+    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,7 +28,6 @@ public class spin : MonoBehaviour
     {
         int index = Random.Range(0,angles.Length);
         float rangle = angles[index];
-        GameObject[] allSlots = GameObject.FindGameObjectsWithTag("slot");
         transform.eulerAngles = new Vector3(rangle, 180, 0);
         
     }
