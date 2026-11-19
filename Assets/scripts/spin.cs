@@ -4,9 +4,10 @@ using System.Collections.Generic;
 
 public class spin : MonoBehaviour
 {
-    float[] angles = {12.2f, 34.7f, 57.2f, 79.7f, 102.2f, 124.7f, 147.2f, 169.7f, 192.2f, 214.7f, 237.2f, 259.7f, 282.2f, 304.7f, 327.2f, 349.7f };
+    float[] angles = { 12.2f, 34.7f, 57.2f, 79.7f, 102.2f, 124.7f, 147.2f, 169.7f, 192.2f, 214.7f, 237.2f, 259.7f, 282.2f, 304.7f, 327.2f, 349.7f };
     
-    
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,33 +26,81 @@ public class spin : MonoBehaviour
 
     public void Rotate()
     {
-        int index = Random.Range(0,angles.Length);
+        int index = Random.Range(0, angles.Length);
         float rangle = angles[index];
         transform.eulerAngles = new Vector3(rangle, 180, 0);
-        
+
     }
 
-    public enum PayoutType
+    public enum LineResult
     {
+        //sisältää kaikki lopputulokset
         Lose,
-        OneLineBells,
-        TwoLineBells,
-        ThreeLineBells,
-        FourLineBells,
-        FiveLineBells,
-        OneLineCherries,
-
+        Cherry3, Cherry4, Cherry5,
+        Plum3, Plum4, Plum5,
+        Lemon3, Lemon4, Lemon5,
+        Orange3, Orange4, Orange5,
+        Grapes3, Grapes4, Grapes5,
+        Melon3, Melon4, Melon5,
+        Diamond3, Diamond4, Diamond5,
+        Wild3, Wild4, Wild5
     }
 
-    public class GameManager
+    private Dictionary<LineResult, float> lineOdds = new()
     {
-        private Dictionary<PayoutType, float> PTO = new Dictionary<PayoutType, float>();
+        //kaikki mahdollisuudet jokaiselle lopputulokselle
+        { LineResult.Lose, 0.60f },
 
-        public GameManager()
-        {
-            PTO[PayoutType.Lose] = 0.50f;
-            PTO[PayoutType.OneLineBells] = 0.15f;
-        }
+        { LineResult.Cherry3, 0.070f },
+        { LineResult.Cherry4, 0.024f },
+        { LineResult.Cherry5, 0.005f },
+
+        { LineResult.Plum3, 0.058f },
+        { LineResult.Plum4, 0.019f },
+        { LineResult.Plum5, 0.004f },
+
+        { LineResult.Lemon3, 0.048f },
+        { LineResult.Lemon4, 0.015f },
+        { LineResult.Lemon5, 0.003f },
+
+        { LineResult.Orange3, 0.038f },
+        { LineResult.Orange4, 0.012f },
+        { LineResult.Orange5, 0.0022f },
+
+        { LineResult.Grapes3, 0.030f },
+        { LineResult.Grapes4, 0.009f },
+        { LineResult.Grapes5, 0.0016f },
+
+        { LineResult.Melon3, 0.023f },
+        { LineResult.Melon4, 0.007f },
+        { LineResult.Melon5, 0.0012f },
+
+        { LineResult.Diamond3, 0.017f },
+        { LineResult.Diamond4, 0.005f },
+        { LineResult.Diamond5, 0.0008f },
+
+        { LineResult.Wild3, 0.011f },
+        { LineResult.Wild4, 0.003f },
+        { LineResult.Wild5, 0.0004f },
+    };
+
+    public enum Symbol
+    {
+        Cherry,
+        Plum,
+        Lemon,
+        Orange,
+        Grapes,
+        Melon,
+        Diamond,
+        Wild
     }
+
+    private readonly Symbol[] reelstrip = new Symbol[]
+    {
+        Symbol.Cherry,Symbol.Plum,Symbol.Lemon,Symbol.Orange,Symbol.Grapes,Symbol.Melon,Symbol.Diamond,Symbol.Wild,
+        Symbol.Cherry,Symbol.Plum,Symbol.Lemon,Symbol.Orange,Symbol.Grapes,Symbol.Melon,Symbol.Diamond,Symbol.Wild,
+    };
+
 
 }
