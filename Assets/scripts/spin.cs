@@ -4,10 +4,12 @@ using System.Collections.Generic;
 
 public class spin : MonoBehaviour
 {
+    //Kulmat jossa kuva tulee reelin keskelle
     float[] angles = { 12.2f, 34.7f, 57.2f, 79.7f, 102.2f, 124.7f, 147.2f, 169.7f, 192.2f, 214.7f, 237.2f, 259.7f, 282.2f, 304.7f, 327.2f, 349.7f };
-    
+    public int coins;
+    public Transform[] reels;
 
-
+    public int bet = 1;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -34,7 +36,7 @@ public class spin : MonoBehaviour
 
     public enum LineResult
     {
-        //sisältää kaikki lopputulokset
+        //Sisältää kaikki lopputulokset
         Lose,
         Cherry3, Cherry4, Cherry5,
         Plum3, Plum4, Plum5,
@@ -48,7 +50,7 @@ public class spin : MonoBehaviour
 
     private Dictionary<LineResult, float> lineOdds = new()
     {
-        //kaikki mahdollisuudet jokaiselle lopputulokselle
+        //Kaikki mahdollisuudet jokaiselle lopputulokselle. Iso numero yleinen. Pieni numero harvinainen.
         { LineResult.Lose, 0.60f },
 
         { LineResult.Cherry3, 0.070f },
@@ -84,7 +86,7 @@ public class spin : MonoBehaviour
         { LineResult.Wild5, 0.0004f },
     };
 
-    public enum Symbol
+    public enum Symbol //Jokainen symbooli reeleissä.
     {
         Cherry,
         Plum,
@@ -96,11 +98,94 @@ public class spin : MonoBehaviour
         Wild
     }
 
-    private readonly Symbol[] reelstrip = new Symbol[]
+    private readonly Symbol[] reelstrip = new Symbol[] //Symboolien järjestys reeleissä.
     {
         Symbol.Cherry,Symbol.Plum,Symbol.Lemon,Symbol.Orange,Symbol.Grapes,Symbol.Melon,Symbol.Diamond,Symbol.Wild,
         Symbol.Cherry,Symbol.Plum,Symbol.Lemon,Symbol.Orange,Symbol.Grapes,Symbol.Melon,Symbol.Diamond,Symbol.Wild,
     };
 
+    private void SpinOutcome(LineResult result) //Mitä lopputulos tekee:
+    {
+        switch (result)
+        {
+            case LineResult.Lose:
+                Debug.Log("You lost!");
+                break;
 
+            case LineResult.Cherry3:
+                coins += 2 * bet;
+                break;
+
+            case LineResult.Cherry4:
+                coins += 3 * bet;
+                break;
+
+            case LineResult.Cherry5:
+                coins += 5 * bet;
+                break;
+
+            case LineResult.Plum3:
+                break;
+
+            case LineResult.Plum4:
+                break;
+
+            case LineResult.Plum5:
+                break;
+
+            case LineResult.Lemon3:
+                break;
+
+            case LineResult.Lemon4:
+                break;
+
+            case LineResult.Lemon5:
+                break;
+
+            case LineResult.Orange3:
+                break;
+
+            case LineResult.Orange4:
+                break;
+
+            case LineResult.Orange5:
+                break;
+
+            case LineResult.Grapes3:
+                break;
+
+            case LineResult.Grapes4:
+                break;
+
+            case LineResult.Grapes5:
+                break;
+
+            case LineResult.Melon3:
+                break;
+
+            case LineResult.Melon4:
+                break;
+
+            case LineResult.Melon5:
+                break;
+
+            case LineResult.Diamond3:
+                break;
+
+            case LineResult.Diamond4:
+                break;
+
+            case LineResult.Diamond5:
+                break;
+
+            case LineResult.Wild3:
+                break;
+
+            case LineResult.Wild4:
+                break;
+
+            case LineResult.Wild5:
+                break;
+        }
+    }
 }

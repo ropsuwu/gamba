@@ -119,28 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &818103 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
-  m_PrefabInstance: {fileID: 893417131}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &818104 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
   m_PrefabInstance: {fileID: 893417131}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &818105
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 818103}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: caaf9deabf3eb3d44bcfb79451c885d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::spin
 --- !u!1 &30925860
 GameObject:
   m_ObjectHideFlags: 0
@@ -1283,13 +1266,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 410087039}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.16180925, y: -0.25516173, z: 0.043356653, w: 0.95227647}
-  m_LocalPosition: {x: -3.8840003, y: 0.523, z: -2.556}
+  m_LocalRotation: {x: 0.08911194, y: -0.28870195, z: 0.29194403, w: 0.9074574}
+  m_LocalPosition: {x: -3.271, y: 0.611, z: -2.493}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 19.287, y: -30, z: 0}
+  m_LocalEulerAnglesHint: {x: 19.287, y: -30, z: 30.454}
 --- !u!114 &410087042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1331,6 +1314,7 @@ GameObject:
   - component: {fileID: 500187866}
   - component: {fileID: 500187865}
   - component: {fileID: 500187864}
+  - component: {fileID: 500187867}
   m_Layer: 0
   m_Name: slotBase
   m_TagString: Untagged
@@ -1352,10 +1336,11 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1563267252}
-  - {fileID: 818104}
   - {fileID: 1053052560}
+  - {fileID: 818104}
   - {fileID: 1325876144}
   - {fileID: 2042922771}
+  - {fileID: 1845376663}
   m_Father: {fileID: 505616297}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &500187864
@@ -1436,6 +1421,26 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 500187862}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &500187867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500187862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caaf9deabf3eb3d44bcfb79451c885d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::spin
+  coins: 0
+  reels:
+  - {fileID: 1563267252}
+  - {fileID: 1053052560}
+  - {fileID: 818104}
+  - {fileID: 1325876144}
+  - {fileID: 2042922771}
+  bet: 1
 --- !u!1 &505616296
 GameObject:
   m_ObjectHideFlags: 0
@@ -1473,7 +1478,6 @@ Transform:
   - {fileID: 898809636}
   - {fileID: 111225202}
   - {fileID: 330565249}
-  - {fileID: 1845376663}
   - {fileID: 914682848}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1664,10 +1668,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1053052561}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
 --- !u!1 &752613219
 GameObject:
@@ -2017,10 +2018,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 818105}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
 --- !u!1 &896547023
 GameObject:
@@ -2289,28 +2287,11 @@ Transform:
   - {fileID: 171422828}
   m_Father: {fileID: 505616297}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1053052559 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
-  m_PrefabInstance: {fileID: 632010772}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1053052560 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
   m_PrefabInstance: {fileID: 632010772}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1053052561
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1053052559}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: caaf9deabf3eb3d44bcfb79451c885d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::spin
 --- !u!1 &1174484509
 GameObject:
   m_ObjectHideFlags: 0
@@ -2610,10 +2591,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1325876145}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
 --- !u!1001 &1288970154
 PrefabInstance:
@@ -2690,10 +2668,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2042922772}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
 --- !u!1 &1316137579
 GameObject:
@@ -2919,28 +2894,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1317318547}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1325876143 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
-  m_PrefabInstance: {fileID: 1263692561}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1325876144 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
   m_PrefabInstance: {fileID: 1263692561}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1325876145
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1325876143}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: caaf9deabf3eb3d44bcfb79451c885d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::spin
 --- !u!1 &1342365086
 GameObject:
   m_ObjectHideFlags: 0
@@ -3128,10 +3086,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1563267253}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
 --- !u!1 &1510933559
 GameObject:
@@ -3247,28 +3202,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1510933559}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1563267251 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
-  m_PrefabInstance: {fileID: 1501894374}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1563267252 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
   m_PrefabInstance: {fileID: 1501894374}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1563267253
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1563267251}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: caaf9deabf3eb3d44bcfb79451c885d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::spin
 --- !u!1 &1615218874
 GameObject:
   m_ObjectHideFlags: 0
@@ -3857,15 +3795,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1845376662}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.8728701}
-  m_LocalScale: {x: 2.1235, y: 0.17275, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.09799981}
+  m_LocalScale: {x: 1.0749712, y: 0.17024735, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 505616297}
+  m_Father: {fileID: 500187863}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.27083, y: 1.22264}
+  m_AnchoredPosition: {x: 0.002243638, y: 0.5380901}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!65 &1845376664
@@ -3988,7 +3926,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -399, y: 257}
+  m_AnchoredPosition: {x: -147, y: 127}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1863750277
@@ -4011,17 +3949,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: whoa big nubmer
+  m_text: 123
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6e9f83b5711e37e47b891940b15ae867, type: 2}
+  m_sharedMaterial: {fileID: 5177671876637241925, guid: 6e9f83b5711e37e47b891940b15ae867, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4282861567
+  m_fontColor: {r: 1, g: 0.2783019, b: 0.2783019, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4038,7 +3976,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 25.9
+  m_fontSize: 31.55
   m_fontSizeBase: 2
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -4077,7 +4015,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 12.409119, z: 0, w: 0}
+  m_margin: {x: 0, y: 12.409119, z: 0, w: 6.0384827}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -4271,28 +4209,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2009666358}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &2042922770 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
-  m_PrefabInstance: {fileID: 1288970154}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2042922771 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
   m_PrefabInstance: {fileID: 1288970154}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2042922772
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2042922770}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: caaf9deabf3eb3d44bcfb79451c885d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::spin
 --- !u!1 &2048187587
 GameObject:
   m_ObjectHideFlags: 0
