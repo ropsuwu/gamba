@@ -104,88 +104,17 @@ public class spin : MonoBehaviour
         Symbol.Cherry,Symbol.Plum,Symbol.Lemon,Symbol.Orange,Symbol.Grapes,Symbol.Melon,Symbol.Diamond,Symbol.Wild,
     };
 
-    private void SpinOutcome(LineResult result) //Mitä lopputulos tekee:
+    private Dictionary<LineResult,int> linePayouts = new()
     {
-        switch (result)
+        {LineResult.Lose, 0 }
+    }
+
+    private void SpinOutcome(LineResult result)
+    {
+        if (result == LineResult.Lose)
         {
-            case LineResult.Lose:
-                Debug.Log("You lost!");
-                break;
-
-            case LineResult.Cherry3:
-                coins += 2 * bet;
-                break;
-
-            case LineResult.Cherry4:
-                coins += 3 * bet;
-                break;
-
-            case LineResult.Cherry5:
-                coins += 5 * bet;
-                break;
-
-            case LineResult.Plum3:
-                break;
-
-            case LineResult.Plum4:
-                break;
-
-            case LineResult.Plum5:
-                break;
-
-            case LineResult.Lemon3:
-                break;
-
-            case LineResult.Lemon4:
-                break;
-
-            case LineResult.Lemon5:
-                break;
-
-            case LineResult.Orange3:
-                break;
-
-            case LineResult.Orange4:
-                break;
-
-            case LineResult.Orange5:
-                break;
-
-            case LineResult.Grapes3:
-                break;
-
-            case LineResult.Grapes4:
-                break;
-
-            case LineResult.Grapes5:
-                break;
-
-            case LineResult.Melon3:
-                break;
-
-            case LineResult.Melon4:
-                break;
-
-            case LineResult.Melon5:
-                break;
-
-            case LineResult.Diamond3:
-                break;
-
-            case LineResult.Diamond4:
-                break;
-
-            case LineResult.Diamond5:
-                break;
-
-            case LineResult.Wild3:
-                break;
-
-            case LineResult.Wild4:
-                break;
-
-            case LineResult.Wild5:
-                break;
+            coins -= bet;
         }
+        coins += linePayouts[result] * bet;
     }
 }
