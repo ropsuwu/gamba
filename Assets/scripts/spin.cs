@@ -4,33 +4,29 @@ using System.Collections.Generic;
 
 public class spin : MonoBehaviour
 {
-    //Kulmat jossa kuva tulee reelin keskelle
-    float[] angles = { 12.2f, 34.7f, 57.2f, 79.7f, 102.2f, 124.7f, 147.2f, 169.7f, 192.2f, 214.7f, 237.2f, 259.7f, 282.2f, 304.7f, 327.2f, 349.7f };
-    public int coins;
-    public Transform[] reels;
-
+    public int coins = 100;
+    public Reel[] reels; //sisältää reelit
     public int bet = 1;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
+    public int freeSpins = 0;
 
-    }
-
-    // Update is called once per frame
     void Update()
     {
-
         if (Input.GetKeyUp(KeyCode.Space))
         {
-            Rotate();
+            DoSpin();
         }
     }
 
-    public void Rotate()
+    void DoSpin()
     {
-        int index = Random.Range(0, angles.Length);
-        float rangle = angles[index];
-        transform.eulerAngles = new Vector3(rangle, 180, 0);
+        if (freeSpins > 0)
+        {
+            freeSpins--;
+        }
+        else
+        {
+            coins -= bet;
+        }
 
     }
 
@@ -48,7 +44,19 @@ public class spin : MonoBehaviour
         Wild3, Wild4, Wild5
     }
 
-    private Dictionary<LineResult, float> lineOdds = new()
+    public enum Symbol //Jokainen symbooli reeleissä.
+    {
+        Cherry,
+        Plum,
+        Lemon,
+        Orange,
+        Grapes,
+        Melon,
+        Diamond,
+        Wild
+    }
+
+    private readonly Dictionary<LineResult, float> lineOdds = new()
     {
         //Kaikki mahdollisuudet jokaiselle lopputulokselle. Iso numero yleinen. Pieni numero harvinainen.
         { LineResult.Lose, 0.60f },
@@ -86,17 +94,6 @@ public class spin : MonoBehaviour
         { LineResult.Wild5, 0.0004f },
     };
 
-    public enum Symbol //Jokainen symbooli reeleissä.
-    {
-        Cherry,
-        Plum,
-        Lemon,
-        Orange,
-        Grapes,
-        Melon,
-        Diamond,
-        Wild
-    }
 
     private readonly Symbol[] reelstrip = new Symbol[] //Symboolien järjestys reeleissä.
     {
@@ -104,10 +101,103 @@ public class spin : MonoBehaviour
         Symbol.Cherry,Symbol.Plum,Symbol.Lemon,Symbol.Orange,Symbol.Grapes,Symbol.Melon,Symbol.Diamond,Symbol.Wild,
     };
 
-    private Dictionary<LineResult,int> linePayouts = new()
+    private readonly Dictionary<LineResult, int> linePayouts = new() //Voitto määrä
     {
-        {LineResult.Lose, 0 }
-    }
+        {LineResult.Lose, 0 },
+
+        { LineResult.Cherry3, 2 },
+        { LineResult.Cherry4, 3 },
+        { LineResult.Cherry5, 5 },
+
+        { LineResult.Plum3, 3 },
+        { LineResult.Plum4, 5 },
+        { LineResult.Plum5, 8 },
+
+        { LineResult.Lemon3, 4 },
+        { LineResult.Lemon4, 7 },
+        { LineResult.Lemon5, 12 },
+
+        { LineResult.Orange3, 5 },
+        { LineResult.Orange4, 9 },
+        { LineResult.Orange5, 15 },
+
+        { LineResult.Grapes3, 6 },
+        { LineResult.Grapes4, 11 },
+        { LineResult.Grapes5, 18 },
+
+        { LineResult.Melon3, 7 },
+        { LineResult.Melon4, 13 },
+        { LineResult.Melon5, 20 },
+
+        { LineResult.Diamond3, 8 },
+        { LineResult.Diamond4, 15 },
+        { LineResult.Diamond5, 25 },
+
+        { LineResult.Wild3, 0 },
+        { LineResult.Wild4, 0 },
+        { LineResult.Wild5, 0 },
+    };
+
+    readonly Dictionary<LineResult, (Symbol symbol, int count)> resultInfo = new()
+    {
+        {LineResult.Cherry3, (Symbol.Cherry, 3) },
+        {LineResult.Cherry4, (Symbol.Cherry, 4) },
+        {LineResult.Cherry5, (Symbol.Cherry, 5) },
+
+        {LineResult.Plum3, (Symbol.Plum, 3) },
+        {LineResult.Plum4, (Symbol.Plum, 4) },
+        {LineResult.Plum5, (Symbol.Plum, 5) },
+
+        {LineResult.Lemon3, (Symbol.Lemon, 3) },
+        {LineResult.Lemon4, (Symbol.Lemon, 4) },
+        {LineResult.Lemon5, (Symbol.Lemon, 5) },
+
+        {LineResult.Orange3, (Symbol.Orange, 3) },
+        {LineResult.Orange4, (Symbol.Orange, 4) },
+        {LineResult.Orange5, (Symbol.Orange, 5) },
+
+        {LineResult.Grapes3, (Symbol.Grapes, 3) },
+        {LineResult.Grapes4, (Symbol.Grapes, 4) },
+        {LineResult.Grapes5, (Symbol.Grapes, 5) },
+
+        {LineResult.Melon3, (Symbol.Melon, 3) },
+        {LineResult.Melon4, (Symbol.Melon, 4) },
+        {LineResult.Melon5, (Symbol.Melon, 5) },
+
+        {LineResult.Diamond3, (Symbol.Diamond, 3) },
+        {LineResult.Diamond4, (Symbol.Diamond, 4) },
+        {LineResult.Diamond5, (Symbol.Diamond, 5) },
+
+        {LineResult.Wild3, (Symbol.Wild, 3) },
+        {LineResult.Wild4, (Symbol.Wild, 4) },
+        {LineResult.Wild5, (Symbol.Wild, 5) },
+
+    };
+
+    private readonly Dictionary<string, int[]> paylineShapes = new() // 0 = ylärivi, 1 = keskirivi, 2 = alarivi
+    {
+        {"Line1", new[] {1,1,1,1,1} }, //täys keski
+        {"Line2", new[] {0,0,0,0,0} }, //täys ylä
+        {"Line3", new[] {2,2,2,2,2} }, //täys ala
+        {"Line4", new[] {0,1,2,1,0} }, //V
+        {"Line5", new[] {2,1,0,1,2} }, //Väärinpäin V
+        {"Line6", new[] {0,1,0,1,0} }, //aalto yläkerrassa
+        {"Line7", new[] {2,1,2,1,2} }, //aalto alakerrassa
+        {"Line8", new[] {1,0,1,2,1} }, //väkänen aalto 1
+        {"Line9", new[] {1,2,1,0,1} }, //väkänen aalto 2
+        {"Line10", new[] {0,0,1,2,2} }, // \: muotoinen
+        {"Line11", new[] {2,2,1,0,0} }, // /:muotoinen
+        {"Line12", new[] {0,1,1,1,2}  }, //alas porrastava
+        {"Line13", new[] {2,1,1,1,0}  }, //ylös porrastava
+        {"Line14", new[] {0,0,1,2,0}  }, //väärinpäin check
+        {"Line15", new[] {2,2,1,0,2}  }, // ylösalas check
+        {"Line16", new[] {1,1,2,1,0}  }, //chcekmark
+        {"Line17", new[] {1,1,0,1,2}  }, //ylösalas väärinpäin check
+        {"Line18", new[] {0,2,0,2,0}  }, //W
+        {"Line19", new[] {2,0,2,0,2}  }, // väärinpäin W
+        {"Line20", new[] {1,2,2,2,1}  }, //sled
+        {"Line21", new[] {1,0,0,0,1}  }, //ylösalas sled
+    };
 
     private void SpinOutcome(LineResult result)
     {
