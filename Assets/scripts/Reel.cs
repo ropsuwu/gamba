@@ -26,19 +26,16 @@ public class Reel : MonoBehaviour
 
     public bool isSpinning {  get; private set; }
 
-    public IEnumerator SpinTo(Symbol target, float duration)
+    public IEnumerator SpinTo(Symbol target, int row, float duration)
     {
         isSpinning = true;
+        int j = System.Array.IndexOf(reelstrip,target); //Etsitään symbolin paikka reelistä
 
-        float targetAngel = 0f; //kohde kulma reelistä
-        for (int i = 0; i < reelstrip.Length; i++)
-        {
-            if (reelstrip[i] == target)
-            {
-                targetAngel = angles[i];
-                break;
-            }
-        }
+        int rowOffset = 1 - row; //row 0 = ylärivi , 1 = keskirivi ja 2 = alarivi
+        int centerIndex = ((j -  rowOffset) % reelstrip.Length + reelstrip.Length) % reelstrip.Length;
+        
+
+        float targetAngel = angles[centerIndex];
 
         float curX = transform.eulerAngles.x; //Kuinka paljon pitää pitkälle pitää pyöriä
         float delta = ((targetAngel - curX) % 360f + 360f) % 360f;

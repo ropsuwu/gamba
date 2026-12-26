@@ -1,8 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using System.Collections;
-using System.Linq.Expressions;
+
 
 
 public class spin : MonoBehaviour
@@ -13,6 +12,8 @@ public class spin : MonoBehaviour
     public int freeSpins = 0;
     bool isSpinning = false;
     public TMPro.TextMeshProUGUI coinsText;
+
+    public WinLineDrawer winLineDrawer;
 
     void Update()
     {
@@ -27,9 +28,17 @@ public class spin : MonoBehaviour
         coinsText.text = $"kolikot: {coins}     PANOS: {bet}    ILMAISET: {freeSpins}";
     }
 
+    IEnumerator ShowWinMessage(string message)
+    {
+        coinsText.text = message;
+        yield return new WaitForSeconds(1.5f);
+        UpdatecoinsUI();
+    }
+
     IEnumerator DoSpin()
     {
         isSpinning = true;
+        UpdatecoinsUI();
 
         if (freeSpins > 0)
         {
@@ -88,16 +97,35 @@ public class spin : MonoBehaviour
             var spins = new List<Coroutine>();
             for (int i = 0; i < reels.Length; i++)
             {
-                Reel.Symbol reelTarget = (i < count) ? symbol : (Reel.Symbol)Random.Range(0, 8); //jos i on pienempi kun count niin symbol muuten Symbol Random Range
-                spins.Add(StartCoroutine(reels[i].SpinTo(reelTarget, 0.8f + i * 0.15f)));
+                Reel.Symbol reelTarget;
+                int row = 1;
+
+                if (i < count)
+                {
+                    reelTarget = symbol;
+                    row = lineShape[i];
+                }
+                else
+                {
+                    reelTarget = (Reel.Symbol)Random.Range(0, 8);
+                }
+                spins.Add(StartCoroutine(reels[i].SpinTo(reelTarget, row, 0.8f + i * 0.15f)));
+
             }
             foreach (var s in spins) yield return s; //odotetaan että kaikki pysähtyy
+
+            winLineDrawer.ShowLine(lineShape, 2f); //näytetään voitto linjka
+
+            if (result == LineResult.Wild3) StartCoroutine(ShowWinMessage("3 Ilmaiskierrosta!"));
+            else if (result == LineResult.Wild4) StartCoroutine(ShowWinMessage("5 Ilmaiskierrosta!"));
+            else if (result == LineResult.Wild5) StartCoroutine(ShowWinMessage("Bonuspeli!"));
+            else StartCoroutine(ShowWinMessage($"Voitit {linePayouts[result] * bet}!"));
         }
         else //Hävio pyöräytys: Otetaan satunnaiset kuvat.
         {
             var spins = new List<Coroutine>();
             for (int i = 0; i < reels.Length; i++)
-                spins.Add(StartCoroutine(reels[i].SpinTo((Reel.Symbol)Random.Range(0, 8), 0.8f + i * 0.15f)));
+                spins.Add(StartCoroutine(reels[i].SpinTo((Reel.Symbol)Random.Range(0, 8), 1, 0.8f + i * 0.15f)));
             foreach (var s in spins) yield return s;
         }
 
