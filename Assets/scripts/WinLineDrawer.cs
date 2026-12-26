@@ -5,19 +5,19 @@ public class WinLineDrawer : MonoBehaviour
 {
     public LineRenderer line;
     public Transform[] rowPointsFlat;
-
-    Transform[][] rowPoints;
+    public float pullForward = 1f;
+    Vector3[][] rowPositions;
 
 
     void Awake()
     {
-        rowPoints = new Transform[5][];
+        rowPositions = new Vector3[5][];
         for (int r = 0; r < 5; r++)
         {
-            rowPoints[r] = new Transform[3];
+            rowPositions[r] = new Vector3[3];
             for (int row = 0; row < 3; row++)
             {
-                rowPoints[r][row] = rowPointsFlat[r * 3 + row];
+                rowPositions[r][row] = rowPointsFlat[r * 3 + row].position;
             }   
         }
         line.enabled = false;
@@ -28,8 +28,9 @@ public class WinLineDrawer : MonoBehaviour
         StopAllCoroutines();
 
         line.positionCount = shape.Length;
+        Vector3 camPos = Camera.main.transform.position;
         for (int i = 0; i < shape.Length; i++)
-            line.SetPosition(i, rowPoints[i][shape[i]].position);
+            line.SetPosition(i, Vector3.MoveTowards(rowPositions[i][shape[i]], camPos, pullForward));
         
         line.enabled = true;
         StartCoroutine(FadeOut(duration));
