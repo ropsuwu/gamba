@@ -1,5 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using System.Collections;
+using System.Linq.Expressions;
 
 
 public class spin : MonoBehaviour
@@ -8,27 +11,103 @@ public class spin : MonoBehaviour
     public Reel[] reels; //sisältää reelit
     public int bet = 1;
     public int freeSpins = 0;
+    bool isSpinning = false;
+    public TMPro.TextMeshProUGUI coinsText;
 
     void Update()
     {
-        if (Input.GetKeyUp(KeyCode.Space))
+        if (Input.GetKeyUp(KeyCode.Space) && !isSpinning)
         {
-            DoSpin();
+            StartCoroutine(DoSpin());
         }
     }
 
-    void DoSpin()
+    void UpdatecoinsUI()
     {
+        coinsText.text = $"kolikot: {coins}     PANOS: {bet}    ILMAISET: {freeSpins}";
+    }
+
+    IEnumerator DoSpin()
+    {
+        isSpinning = true;
+
         if (freeSpins > 0)
         {
-            freeSpins--;
+            freeSpins--; //vähennetään mahdollisesti ilmaispyöräytyksistä
         }
         else
         {
-            coins -= bet;
+            coins -= bet; //vedon vähennys
         }
 
+        var rolledLines = new Dictionary<string, LineResult>(); // Arvotaan tulos jokaiselle linjalle
+        foreach (var shape in paylineShapes)
+        {
+            rolledLines[shape.Key] = RollLineResult();
+        }
+
+        string winningLine = null; //Löydetään paras voitto
+        foreach (var kvp in rolledLines)
+        {
+            if (kvp.Value == LineResult.Lose) continue;
+
+            if (winningLine == null || linePayouts[kvp.Value] > linePayouts[rolledLines[winningLine]])
+            {
+                winningLine = kvp.Key;
+            }
+        }
+
+        if (winningLine != null) //Tulosten käsittely
+        {
+            LineResult result = rolledLines[winningLine];
+
+            if (result == LineResult.Wild3)
+            {
+                freeSpins += 3;
+                Debug.Log("3 ilmaiskierosta");
+            }
+            else if (result == LineResult.Wild4)
+            {
+                freeSpins += 5;
+                Debug.Log("5 ilmaiskierrosa");
+            }
+            else if (result == LineResult.Wild5)
+            {
+                Debug.Log("BONUS");
+            }
+            else
+            {
+                coins += linePayouts[result] * bet;
+                Debug.Log($"{winningLine}, {result}, +{linePayouts[result] * bet}");
+            }
+
+            //Näytetään voitto reeleillä
+            var (symbol, count) = resultInfo[result];
+            int[] lineShape = paylineShapes[winningLine];
+
+            var spins = new List<Coroutine>();
+            for (int i = 0; i < reels.Length; i++)
+            {
+                Reel.Symbol reelTarget = (i < count) ? symbol : (Reel.Symbol)Random.Range(0, 8); //jos i on pienempi kun count niin symbol muuten Symbol Random Range
+                spins.Add(StartCoroutine(reels[i].SpinTo(reelTarget, 0.8f + i * 0.15f)));
+            }
+            foreach (var s in spins) yield return s; //odotetaan että kaikki pysähtyy
+        }
+        else //Hävio pyöräytys: Otetaan satunnaiset kuvat.
+        {
+            var spins = new List<Coroutine>();
+            for (int i = 0; i < reels.Length; i++)
+                spins.Add(StartCoroutine(reels[i].SpinTo((Reel.Symbol)Random.Range(0, 8), 0.8f + i * 0.15f)));
+            foreach (var s in spins) yield return s;
+        }
+
+        isSpinning = false;
+        Debug.Log($"Koliket: {coins}, ilmaiskierkoste: {freeSpins}");
+        UpdatecoinsUI();
     }
+        
+    
+        
 
     public enum LineResult
     {
@@ -44,17 +123,6 @@ public class spin : MonoBehaviour
         Wild3, Wild4, Wild5
     }
 
-    public enum Symbol //Jokainen symbooli reeleissä.
-    {
-        Cherry,
-        Plum,
-        Lemon,
-        Orange,
-        Grapes,
-        Melon,
-        Diamond,
-        Wild
-    }
 
     private readonly Dictionary<LineResult, float> lineOdds = new()
     {
@@ -95,12 +163,6 @@ public class spin : MonoBehaviour
     };
 
 
-    private readonly Symbol[] reelstrip = new Symbol[] //Symboolien järjestys reeleissä.
-    {
-        Symbol.Cherry,Symbol.Plum,Symbol.Lemon,Symbol.Orange,Symbol.Grapes,Symbol.Melon,Symbol.Diamond,Symbol.Wild,
-        Symbol.Cherry,Symbol.Plum,Symbol.Lemon,Symbol.Orange,Symbol.Grapes,Symbol.Melon,Symbol.Diamond,Symbol.Wild,
-    };
-
     private readonly Dictionary<LineResult, int> linePayouts = new() //Voitto määrä
     {
         {LineResult.Lose, 0 },
@@ -138,39 +200,39 @@ public class spin : MonoBehaviour
         { LineResult.Wild5, 0 },
     };
 
-    readonly Dictionary<LineResult, (Symbol symbol, int count)> resultInfo = new()
+    readonly Dictionary<LineResult, (Reel.Symbol symbol, int count)> resultInfo = new()
     {
-        {LineResult.Cherry3, (Symbol.Cherry, 3) },
-        {LineResult.Cherry4, (Symbol.Cherry, 4) },
-        {LineResult.Cherry5, (Symbol.Cherry, 5) },
+        {LineResult.Cherry3, (Reel.Symbol.Cherry, 3) },
+        {LineResult.Cherry4, (Reel.Symbol.Cherry, 4) },
+        {LineResult.Cherry5, (Reel.Symbol.Cherry, 5) },
 
-        {LineResult.Plum3, (Symbol.Plum, 3) },
-        {LineResult.Plum4, (Symbol.Plum, 4) },
-        {LineResult.Plum5, (Symbol.Plum, 5) },
+        {LineResult.Plum3, (Reel.Symbol.Plum, 3) },
+        {LineResult.Plum4, (Reel.Symbol.Plum, 4) },
+        {LineResult.Plum5, (Reel.Symbol.Plum, 5) },
 
-        {LineResult.Lemon3, (Symbol.Lemon, 3) },
-        {LineResult.Lemon4, (Symbol.Lemon, 4) },
-        {LineResult.Lemon5, (Symbol.Lemon, 5) },
+        {LineResult.Lemon3, (Reel.Symbol.Lemon, 3) },
+        {LineResult.Lemon4, (Reel.Symbol.Lemon, 4) },
+        {LineResult.Lemon5, (Reel.Symbol.Lemon, 5) },
 
-        {LineResult.Orange3, (Symbol.Orange, 3) },
-        {LineResult.Orange4, (Symbol.Orange, 4) },
-        {LineResult.Orange5, (Symbol.Orange, 5) },
+        {LineResult.Orange3, (Reel.Symbol.Orange, 3) },
+        {LineResult.Orange4, (Reel.Symbol.Orange, 4) },
+        {LineResult.Orange5, (Reel.Symbol.Orange, 5) },
 
-        {LineResult.Grapes3, (Symbol.Grapes, 3) },
-        {LineResult.Grapes4, (Symbol.Grapes, 4) },
-        {LineResult.Grapes5, (Symbol.Grapes, 5) },
+        {LineResult.Grapes3, (Reel.Symbol.Grapes, 3) },
+        {LineResult.Grapes4, (Reel.Symbol.Grapes, 4) },
+        {LineResult.Grapes5, (Reel.Symbol.Grapes, 5) },
 
-        {LineResult.Melon3, (Symbol.Melon, 3) },
-        {LineResult.Melon4, (Symbol.Melon, 4) },
-        {LineResult.Melon5, (Symbol.Melon, 5) },
+        {LineResult.Melon3, (Reel.Symbol.Melon, 3) },
+        {LineResult.Melon4, (Reel.Symbol.Melon, 4) },
+        {LineResult.Melon5, (Reel.Symbol.Melon, 5) },
 
-        {LineResult.Diamond3, (Symbol.Diamond, 3) },
-        {LineResult.Diamond4, (Symbol.Diamond, 4) },
-        {LineResult.Diamond5, (Symbol.Diamond, 5) },
+        {LineResult.Diamond3, (Reel.Symbol.Diamond, 3) },
+        {LineResult.Diamond4, (Reel.Symbol.Diamond, 4) },
+        {LineResult.Diamond5, (Reel.Symbol.Diamond, 5) },
 
-        {LineResult.Wild3, (Symbol.Wild, 3) },
-        {LineResult.Wild4, (Symbol.Wild, 4) },
-        {LineResult.Wild5, (Symbol.Wild, 5) },
+        {LineResult.Wild3, (Reel.Symbol.Wild, 3) },
+        {LineResult.Wild4, (Reel.Symbol.Wild, 4) },
+        {LineResult.Wild5, (Reel.Symbol.Wild, 5) },
 
     };
 
@@ -199,12 +261,18 @@ public class spin : MonoBehaviour
         {"Line21", new[] {1,0,0,0,1}  }, //ylösalas sled
     };
 
-    private void SpinOutcome(LineResult result)
+    LineResult RollLineResult()
     {
-        if (result == LineResult.Lose)
+        float total = 0f;
+        foreach (var odds in lineOdds.Values) total += odds; //Otetaan koko tulosten mahd. summa 
+
+        float roll = Random.value * total; //Otetaan satunnainen tulos
+        float cumulative = 0f;
+        foreach (var kvp in lineOdds) //kvp = KeyValuePair
         {
-            coins -= bet;
+            cumulative += kvp.Value; //kvp.Value = mahdollisuus 
+            if (roll < cumulative) return kvp.Key; //kvp.Key = Mikä symbooli ja määrä esim LineResult.Cherry3
         }
-        coins += linePayouts[result] * bet;
+        return LineResult.Lose;
     }
 }

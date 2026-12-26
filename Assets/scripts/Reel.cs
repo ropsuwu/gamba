@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Reel : MonoBehaviour
@@ -23,16 +24,40 @@ public class Reel : MonoBehaviour
     Symbol.Cherry,Symbol.Plum,Symbol.Lemon,Symbol.Orange,Symbol.Grapes,Symbol.Melon,Symbol.Diamond,Symbol.Wild,
     };
 
-    public void Show(Symbol symbol)
+    public bool isSpinning {  get; private set; }
+
+    public IEnumerator SpinTo(Symbol target, float duration)
     {
+        isSpinning = true;
+
+        float targetAngel = 0f; //kohde kulma reelistä
         for (int i = 0; i < reelstrip.Length; i++)
         {
-            if (reelstrip[i] == symbol)
+            if (reelstrip[i] == target)
             {
-                transform.eulerAngles = new Vector3(angles[i], 180, 0);
-                return;
+                targetAngel = angles[i];
+                break;
             }
         }
+
+        float curX = transform.eulerAngles.x; //Kuinka paljon pitää pitkälle pitää pyöriä
+        float delta = ((targetAngel - curX) % 360f + 360f) % 360f;
+        float endX = curX + 3f * 360f + delta; //Kolme kokonaista kierrosta + matka lähimpään kohdekulmaan
+
+        float startX = curX;
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / duration; //hidas alussa ja lopussa nopea kekselä
+            float ease = t * t * (3f - 2f * t);
+            float x = Mathf.Lerp(startX, endX, ease);
+            transform.eulerAngles = new Vector3(x, 180f, 0f);
+            yield return null; //odotetaan seruaava farme
+        }
+
+        transform.eulerAngles = new Vector3(endX % 360f, 180f, 0f);
+        isSpinning = false;
     }
+
 
 }
