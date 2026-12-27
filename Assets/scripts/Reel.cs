@@ -37,9 +37,9 @@ public class Reel : MonoBehaviour
 
         float targetAngel = angles[centerIndex];
 
-        float curX = transform.eulerAngles.x; //Kuinka paljon pitää pitkälle pitää pyöriä
+        float curX = transform.eulerAngles.x; //Tämän hetkinen kulma
         float delta = ((targetAngel - curX) % 360f + 360f) % 360f;
-        float endX = curX + 3f * 360f + delta; //Kolme kokonaista kierrosta + matka lähimpään kohdekulmaan
+        float endX = curX + 3f * 360f + delta; //Kolme kokonaista kierrosta + matka lähimpään kohdekulmaan. Minne pitäisi päästä
 
         float startX = curX;
         float t = 0f;

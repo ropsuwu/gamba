@@ -14,7 +14,7 @@ public class spin : MonoBehaviour
     public TMPro.TextMeshProUGUI coinsText;
 
     public WinLineDrawer winLineDrawer;
-
+    public Lever lever;
     private void Start()
     {
         coins = GameManager.manager.coins;
@@ -25,11 +25,24 @@ public class spin : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyUp(KeyCode.Space) && !isSpinning)
-        {
-            StopAllCoroutines();
-            StartCoroutine(DoSpin());
-        }
+            if (Input.GetKeyUp(KeyCode.Space) && !isSpinning)
+            {
+                StopAllCoroutines();
+                if (freeSpins > 0)
+                {
+                    lever.Pull();
+                    StartCoroutine(DoSpin());
+                }
+                else if (bet <= coins)
+                {
+                    lever.Pull();
+                    StartCoroutine(DoSpin());
+                }
+            else
+            {
+                StartCoroutine(ShowWinMessage("Laske panosta!"));
+            }
+            }
     }
 
     void UpdatecoinsUI()
@@ -87,7 +100,7 @@ public class spin : MonoBehaviour
             else
             {
                 coins += linePayouts[result] * bet;
-                Debug.Log($"{winningLine}, {result}, +{linePayouts[result] * bet}");
+                Debug.Log($"{winningLine}, {result}, +{linePayouts[result] * bet}"); //näyttää logissa voitto
             }
 
             //Näytetään voitto reeleillä
@@ -136,9 +149,21 @@ public class spin : MonoBehaviour
         GameManager.manager.bet = bet;
         GameManager.manager.freeSpins = freeSpins;
     }
-        
-    
-        
+
+    public void IncBet()
+    {
+        bet++;
+        UpdatecoinsUI();
+    }
+
+    public void RedBet()
+    {
+        if (bet != 1)
+        { 
+        bet--;
+        UpdatecoinsUI();
+        }
+    }
 
     public enum LineResult
     {

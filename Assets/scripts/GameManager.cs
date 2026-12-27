@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
 
     public int coins = 100;
     public int freeSpins;
-    public int bet;
+    public int bet = 1;
 
     private void Awake()
     {
@@ -72,6 +72,8 @@ public class GameManager : MonoBehaviour
 
         }
     }
+
+    
 
 }
 
