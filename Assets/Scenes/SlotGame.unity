@@ -1083,13 +1083,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.11250952, y: 0, z: 0, w: 0.9936507}
-  m_LocalPosition: {x: -7.95, y: 9.07, z: -10.83}
+  m_LocalRotation: {x: 0.0869155, y: -0, z: -0, w: 0.9962157}
+  m_LocalPosition: {x: -7.95, y: 8.1, z: -11.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 12.92, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 9.972, y: 0, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1612,11 +1612,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.007884119
+      value: -0.02000002
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.17499995
+      value: -0.22999997
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2214,11 +2214,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.007884119
+      value: -0.02000002
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.17499995
+      value: -0.22999997
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2940,11 +2940,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.007884119
+      value: -0.02000002
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.17499995
+      value: -0.22999997
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3060,11 +3060,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.007884119
+      value: -0.02000002
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.17499995
+      value: -0.22999997
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3521,11 +3521,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.007884119
+      value: -0.02
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.175
+      value: -0.23
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4535,7 +4535,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -519, y: 413}
+  m_AnchoredPosition: {x: -506, y: 413}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1863750277
