@@ -25,25 +25,33 @@ public class spin : MonoBehaviour
 
     void Update()
     {
-            if (Input.GetKeyUp(KeyCode.Space) && !isSpinning)
-            {
-                StopAllCoroutines();
-                if (freeSpins > 0)
-                {
-                    lever.Pull();
-                    StartCoroutine(DoSpin());
-                }
-                else if (bet <= coins)
-                {
-                    lever.Pull();
-                    StartCoroutine(DoSpin());
-                }
-            else
-            {
-                StartCoroutine(ShowWinMessage("Laske panosta!"));
-            }
-            }
+        if (Input.GetKeyUp(KeyCode.Space) && !isSpinning)
+        {
+            TrySpin();
+        }
+        else
+        {
+            StartCoroutine(ShowWinMessage("Laske panosta!"));
+        }
     }
+
+    public void TrySpin()
+    {
+        if (isSpinning)
+        {  return; }
+        StopAllCoroutines();
+        if (freeSpins > 0)
+        {
+            lever.Pull();
+            StartCoroutine(DoSpin());
+        }
+        else if (bet <= coins)
+        {
+            lever.Pull();
+            StartCoroutine(DoSpin());
+        }
+    }
+
 
     void UpdatecoinsUI()
     {
@@ -150,6 +158,8 @@ public class spin : MonoBehaviour
         GameManager.manager.freeSpins = freeSpins;
     }
 
+
+    //Panoksen nosto ja lasku
     public void IncBet()
     {
         bet++;
@@ -164,6 +174,27 @@ public class spin : MonoBehaviour
         UpdatecoinsUI();
         }
     }
+
+
+
+    LineResult RollLineResult()
+    {
+        float total = 0f;
+        foreach (var odds in lineOdds.Values) total += odds; //Otetaan koko tulosten mahd. summa 
+
+        float roll = Random.value * total; //Otetaan satunnainen tulos
+        float cumulative = 0f;
+        foreach (var kvp in lineOdds) //kvp = KeyValuePair
+        {
+            cumulative += kvp.Value; //kvp.Value = mahdollisuus 
+            if (roll < cumulative) return kvp.Key; //kvp.Key = Mikä symbooli ja määrä esim LineResult.Cherry3
+        }
+        return LineResult.Lose;
+    }
+
+
+
+    //Alla on Dictionaryt liittyen symboleihin ja voittolinjoihin
 
     public enum LineResult
     {
@@ -317,18 +348,5 @@ public class spin : MonoBehaviour
         {"Line21", new[] {1,0,0,0,1}  }, //ylösalas sled
     };
 
-    LineResult RollLineResult()
-    {
-        float total = 0f;
-        foreach (var odds in lineOdds.Values) total += odds; //Otetaan koko tulosten mahd. summa 
-
-        float roll = Random.value * total; //Otetaan satunnainen tulos
-        float cumulative = 0f;
-        foreach (var kvp in lineOdds) //kvp = KeyValuePair
-        {
-            cumulative += kvp.Value; //kvp.Value = mahdollisuus 
-            if (roll < cumulative) return kvp.Key; //kvp.Key = Mikä symbooli ja määrä esim LineResult.Cherry3
-        }
-        return LineResult.Lose;
-    }
+    
 }
