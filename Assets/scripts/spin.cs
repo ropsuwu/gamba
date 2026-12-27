@@ -158,26 +158,28 @@ public class spin : MonoBehaviour
 
         isSpinning = false;
         Debug.Log($"Koliket: {coins}, ilmaiskierkoste: {freeSpins}");
-        GameManager.manager.coins = coins;
-        GameManager.manager.bet = bet;
-        GameManager.manager.freeSpins = freeSpins;
-        GameManager.manager.kultaPossu = kultaPossu;
+        ManagerSync();
     }
 
 
     //Panoksen nosto ja lasku
     public void IncBet()
     {
-        bet++;
-        UpdatecoinsUI();
+        if (!isSpinning)
+        {
+            bet++;
+            UpdatecoinsUI();
+            ManagerSync();
+        }
     }
 
     public void RedBet()
     {
-        if (bet != 1)
+        if (bet != 1 && !isSpinning)
         { 
         bet--;
         UpdatecoinsUI();
+        ManagerSync() ;
         }
     }
 
@@ -188,7 +190,16 @@ public class spin : MonoBehaviour
             coins += 25;
             kultaPossu--;
             UpdatecoinsUI();
+            ManagerSync();
         }
+    }
+
+    void ManagerSync()
+    {
+        GameManager.manager.coins = coins;
+        GameManager.manager.bet = bet;
+        GameManager.manager.freeSpins = freeSpins;
+        GameManager.manager.kultaPossu = kultaPossu;
     }
 
     LineResult RollLineResult()
