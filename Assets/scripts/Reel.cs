@@ -18,10 +18,10 @@ public class Reel : MonoBehaviour
         Wild
     }
 
-    readonly Symbol[] reelstrip = new Symbol[] //Symboolien järjestys reeleissä.
+    readonly Symbol[] reelstrip = new Symbol[] //Symboolien järjestys reeleissä. KUVAKKEET OVAT MUUTTUNEET EIVÄT MATCHAA OIKEITA KUVIA IGNORE
     {
-    Symbol.Cherry,Symbol.Plum,Symbol.Lemon,Symbol.Orange,Symbol.Grapes,Symbol.Melon,Symbol.Diamond,Symbol.Wild,
-    Symbol.Cherry,Symbol.Plum,Symbol.Lemon,Symbol.Orange,Symbol.Grapes,Symbol.Melon,Symbol.Diamond,Symbol.Wild,
+    Symbol.Wild,Symbol.Grapes,Symbol.Diamond,Symbol.Melon,Symbol.Orange,Symbol.Plum,Symbol.Lemon,Symbol.Cherry,
+    Symbol.Wild,Symbol.Grapes,Symbol.Diamond,Symbol.Melon,Symbol.Orange,Symbol.Plum,Symbol.Lemon,Symbol.Cherry,
     };
 
     public bool isSpinning {  get; private set; }
