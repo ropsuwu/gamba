@@ -37,7 +37,7 @@ public class GameManager : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.Escape))
         {
-            SceneManager.LoadScene("MainMenu");
+            SceneManager.LoadScene("PauseMenu");
         }
     }
     public void Save()
@@ -55,11 +55,11 @@ public class GameManager : MonoBehaviour
     public void Load()
     {
         //Tarkistetaan onko tallennettu tiedosota olemassa. Jos on niin load tapahtuu
-        if(File.Exists(Application.persistentDataPath+"playerInfo.dat"))
+        if(File.Exists(Application.persistentDataPath+"/playerInfo.dat"))
         {
             Debug.Log("Game loaded");
             BinaryFormatter bf =new BinaryFormatter();
-            FileStream file = File.Open(Application.persistentDataPath + "playerInfo.dat", FileMode.Open);
+            FileStream file = File.Open(Application.persistentDataPath + "/playerInfo.dat", FileMode.Open);
             PlayerData data = (PlayerData)bf.Deserialize(file);
             file.Close();
 
