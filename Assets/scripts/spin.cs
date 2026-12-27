@@ -14,11 +14,14 @@ public class spin : MonoBehaviour
     public TMPro.TextMeshProUGUI coinsText;
 
     public WinLineDrawer winLineDrawer;
+    
+    
 
     void Update()
     {
         if (Input.GetKeyUp(KeyCode.Space) && !isSpinning)
         {
+            StopAllCoroutines();
             StartCoroutine(DoSpin());
         }
     }
@@ -37,7 +40,9 @@ public class spin : MonoBehaviour
 
     IEnumerator DoSpin()
     {
+        
         isSpinning = true;
+        winLineDrawer.Hide();
         UpdatecoinsUI();
 
         if (freeSpins > 0)
@@ -49,26 +54,15 @@ public class spin : MonoBehaviour
             coins -= bet; //vedon vähennys
         }
 
-        var rolledLines = new Dictionary<string, LineResult>(); // Arvotaan tulos jokaiselle linjalle
-        foreach (var shape in paylineShapes)
-        {
-            rolledLines[shape.Key] = RollLineResult();
-        }
+        LineResult result;
+        result = RollLineResult();
 
-        string winningLine = null; //Löydetään paras voitto
-        foreach (var kvp in rolledLines)
+        if (result != LineResult.Lose) //Tulosten käsittely
         {
-            if (kvp.Value == LineResult.Lose) continue;
+            List<string> lines = new List<string>(paylineShapes.Keys);
+            int riInt = Random.Range(0, lines.Count);
+            string winningLine = lines[riInt];
 
-            if (winningLine == null || linePayouts[kvp.Value] > linePayouts[rolledLines[winningLine]])
-            {
-                winningLine = kvp.Key;
-            }
-        }
-
-        if (winningLine != null) //Tulosten käsittely
-        {
-            LineResult result = rolledLines[winningLine];
 
             if (result == LineResult.Wild3)
             {
@@ -119,7 +113,7 @@ public class spin : MonoBehaviour
             if (result == LineResult.Wild3) StartCoroutine(ShowWinMessage("3 Ilmaiskierrosta!"));
             else if (result == LineResult.Wild4) StartCoroutine(ShowWinMessage("5 Ilmaiskierrosta!"));
             else if (result == LineResult.Wild5) StartCoroutine(ShowWinMessage("Bonuspeli!"));
-            else StartCoroutine(ShowWinMessage($"Voitit {linePayouts[result] * bet}!"));
+            else StartCoroutine(ShowWinMessage($"Voitit {linePayouts[result] * bet} !"));
         }
         else //Hävio pyöräytys: Otetaan satunnaiset kuvat.
         {
@@ -127,11 +121,12 @@ public class spin : MonoBehaviour
             for (int i = 0; i < reels.Length; i++)
                 spins.Add(StartCoroutine(reels[i].SpinTo((Reel.Symbol)Random.Range(0, 8), 1, 0.8f + i * 0.15f)));
             foreach (var s in spins) yield return s;
+            StartCoroutine(ShowWinMessage("Havisit!"));
         }
 
         isSpinning = false;
         Debug.Log($"Koliket: {coins}, ilmaiskierkoste: {freeSpins}");
-        UpdatecoinsUI();
+        
     }
         
     
@@ -155,7 +150,7 @@ public class spin : MonoBehaviour
     private readonly Dictionary<LineResult, float> lineOdds = new()
     {
         //Kaikki mahdollisuudet jokaiselle lopputulokselle. Iso numero yleinen. Pieni numero harvinainen.
-        { LineResult.Lose, 0.60f },
+        { LineResult.Lose, 1.81f },
 
         { LineResult.Cherry3, 0.070f },
         { LineResult.Cherry4, 0.024f },

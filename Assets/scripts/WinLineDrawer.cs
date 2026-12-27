@@ -9,6 +9,7 @@ public class WinLineDrawer : MonoBehaviour
     Vector3[][] rowPositions;
 
 
+
     void Awake()
     {
         rowPositions = new Vector3[5][];
@@ -33,10 +34,11 @@ public class WinLineDrawer : MonoBehaviour
             line.SetPosition(i, Vector3.MoveTowards(rowPositions[i][shape[i]], camPos, pullForward));
         
         line.enabled = true;
-        StartCoroutine(FadeOut(duration));
+        StartCoroutine(HideAfter(duration));
+        
     }
 
-    IEnumerator FadeOut(float delay)
+    IEnumerator HideAfter(float delay)
     {
         yield return new WaitForSeconds(delay);
         line.enabled = false;
