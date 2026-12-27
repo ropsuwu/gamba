@@ -10,6 +10,8 @@ public class spin : MonoBehaviour
     public Reel[] reels; //sisältää reelit
     public int bet = 1;
     public int freeSpins = 0;
+    public int kultaPossu = 3;
+
     bool isSpinning = false;
     public TMPro.TextMeshProUGUI coinsText;
 
@@ -20,6 +22,7 @@ public class spin : MonoBehaviour
         coins = GameManager.manager.coins;
         bet = GameManager.manager.bet;
         freeSpins = GameManager.manager.freeSpins;
+        kultaPossu = GameManager.manager.kultaPossu;
         UpdatecoinsUI();
     }
 
@@ -29,10 +32,7 @@ public class spin : MonoBehaviour
         {
             TrySpin();
         }
-        else
-        {
-            StartCoroutine(ShowWinMessage("Laske panosta!"));
-        }
+        
     }
 
     public void TrySpin()
@@ -49,6 +49,10 @@ public class spin : MonoBehaviour
         {
             lever.Pull();
             StartCoroutine(DoSpin());
+        }
+        else
+        {
+            StartCoroutine(ShowWinMessage("Laske panosta!"));
         }
     }
 
@@ -175,7 +179,13 @@ public class spin : MonoBehaviour
         }
     }
 
-
+    public void kultaP()
+    {
+        if( kultaPossu > 0)
+        {
+            coins + 25;
+        }
+    }
 
     LineResult RollLineResult()
     {
