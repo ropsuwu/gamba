@@ -435,8 +435,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86bb9243de1226745aaedaf3db910700, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  coins: 0
+  coins: 100
   freeSpins: 0
+  bet: 1
 --- !u!4 &1480116610
 Transform:
   m_ObjectHideFlags: 0

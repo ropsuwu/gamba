@@ -14,8 +14,14 @@ public class spin : MonoBehaviour
     public TMPro.TextMeshProUGUI coinsText;
 
     public WinLineDrawer winLineDrawer;
-    
-    
+
+    private void Start()
+    {
+        coins = GameManager.manager.coins;
+        bet = GameManager.manager.bet;
+        freeSpins = GameManager.manager.freeSpins;
+        UpdatecoinsUI();
+    }
 
     void Update()
     {
@@ -126,7 +132,9 @@ public class spin : MonoBehaviour
 
         isSpinning = false;
         Debug.Log($"Koliket: {coins}, ilmaiskierkoste: {freeSpins}");
-        
+        GameManager.manager.coins = coins;
+        GameManager.manager.bet = bet;
+        GameManager.manager.freeSpins = freeSpins;
     }
         
     

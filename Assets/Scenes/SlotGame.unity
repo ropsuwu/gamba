@@ -1423,7 +1423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caaf9deabf3eb3d44bcfb79451c885d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::spin
-  coins: 50
+  coins: 100
   reels:
   - {fileID: 1677839333}
   - {fileID: 1642592836}
@@ -1931,7 +1931,7 @@ LineRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.05
+        value: 0.1
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -4558,7 +4558,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'kolikot: 50     PANOS: 1   ILMAISET: 0 '
+  m_text: 'kolikot: 100     PANOS: 1   ILMAISET: 0 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d227961a8fe92ce4ebf172a14254035d, type: 2}
   m_sharedMaterial: {fileID: 9001800719158641720, guid: d227961a8fe92ce4ebf172a14254035d, type: 2}

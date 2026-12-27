@@ -8,8 +8,9 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager manager;
 
-    public int coins;
+    public int coins = 100;
     public int freeSpins;
+    public int bet;
 
     private void Awake()
     {
@@ -48,6 +49,7 @@ public class GameManager : MonoBehaviour
         PlayerData data = new PlayerData();
         data.coins = coins; //data objekti coins arvo on yhtä kuin game managerin coin arvo
         data.freeSpins = freeSpins; //data objekti FS arvo on yhtä kuin game amangerin FS arvo
+        data.bet = bet; //sama mutta betille
         bf.Serialize(file, data);
         file.Close();
     }
@@ -66,6 +68,7 @@ public class GameManager : MonoBehaviour
             //siirretään ladattu info Game Manageriin
             coins = data.coins;
             freeSpins = data.freeSpins;
+            bet = data.bet;
 
         }
     }
@@ -79,5 +82,6 @@ class PlayerData
 {
     public int coins;
     public int freeSpins;
+    public int bet;
 
 }
