@@ -14,7 +14,7 @@ public class spin : MonoBehaviour
 
     bool isSpinning = false;
     public TMPro.TextMeshProUGUI coinsText;
-
+    public TMPro.TextMeshProUGUI kultaPossuText;
     public WinLineDrawer winLineDrawer;
     public Lever lever;
     private void Start()
@@ -60,6 +60,7 @@ public class spin : MonoBehaviour
     void UpdatecoinsUI()
     {
         coinsText.text = $"kolikot: {coins}     PANOS: {bet}    ILMAISET: {freeSpins}";
+        kultaPossuText.text = $"x {kultaPossu}";
     }
 
     IEnumerator ShowWinMessage(string message)
@@ -160,6 +161,7 @@ public class spin : MonoBehaviour
         GameManager.manager.coins = coins;
         GameManager.manager.bet = bet;
         GameManager.manager.freeSpins = freeSpins;
+        GameManager.manager.kultaPossu = kultaPossu;
     }
 
 
@@ -179,11 +181,13 @@ public class spin : MonoBehaviour
         }
     }
 
-    public void kultaP()
+    public void kultaP() //lisä rahaa tarvittaessa 
     {
-        if( kultaPossu > 0)
+        if( kultaPossu > 0 && !isSpinning)
         {
-            coins + 25;
+            coins += 25;
+            kultaPossu--;
+            UpdatecoinsUI();
         }
     }
 
