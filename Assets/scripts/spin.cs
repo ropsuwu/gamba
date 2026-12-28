@@ -17,6 +17,14 @@ public class spin : MonoBehaviour
     public TMPro.TextMeshProUGUI kultaPossuText;
     public WinLineDrawer winLineDrawer;
     public Lever lever;
+    public AudioSource sfx;
+    public AudioClip LeverSound;
+    public AudioClip kultaPossuSound;
+    public AudioClip nappi;
+    public AudioClip win;
+    public AudioClip lose;
+
+
     private void Start()
     {
         coins = GameManager.manager.coins;
@@ -32,13 +40,13 @@ public class spin : MonoBehaviour
         {
             TrySpin();
         }
-        
+
     }
 
     public void TrySpin()
     {
         if (isSpinning)
-        {  return; }
+        { return; }
         StopAllCoroutines();
         if (freeSpins > 0)
         {
@@ -72,9 +80,10 @@ public class spin : MonoBehaviour
 
     IEnumerator DoSpin()
     {
-        
+
         isSpinning = true;
         winLineDrawer.Hide();
+        sfx.PlayOneShot(LeverSound);
         UpdatecoinsUI();
 
         if (freeSpins > 0)
@@ -98,22 +107,29 @@ public class spin : MonoBehaviour
 
             if (result == LineResult.Wild3)
             {
+                
                 freeSpins += 3;
                 Debug.Log("3 ilmaiskierosta");
+                
             }
             else if (result == LineResult.Wild4)
             {
+                
                 freeSpins += 5;
                 Debug.Log("5 ilmaiskierrosa");
+                
             }
             else if (result == LineResult.Wild5)
             {
+                
                 Debug.Log("BONUS");
+                
             }
             else
             {
                 coins += linePayouts[result] * bet;
                 Debug.Log($"{winningLine}, {result}, +{linePayouts[result] * bet}"); //näyttää logissa voitto
+                
             }
 
             //Näytetään voitto reeleillä
@@ -141,6 +157,7 @@ public class spin : MonoBehaviour
             foreach (var s in spins) yield return s; //odotetaan että kaikki pysähtyy
 
             winLineDrawer.ShowLine(lineShape, 2f); //näytetään voitto linjka
+            sfx.PlayOneShot(win);
 
             if (result == LineResult.Wild3) StartCoroutine(ShowWinMessage("3 Ilmaiskierrosta!"));
             else if (result == LineResult.Wild4) StartCoroutine(ShowWinMessage("5 Ilmaiskierrosta!"));
@@ -154,6 +171,7 @@ public class spin : MonoBehaviour
                 spins.Add(StartCoroutine(reels[i].SpinTo((Reel.Symbol)Random.Range(0, 8), 1, 0.8f + i * 0.15f)));
             foreach (var s in spins) yield return s;
             StartCoroutine(ShowWinMessage("Havisit!"));
+            sfx.PlayOneShot(lose);
         }
 
         isSpinning = false;
@@ -167,6 +185,7 @@ public class spin : MonoBehaviour
     {
         if (!isSpinning)
         {
+            sfx.PlayOneShot(nappi);
             bet++;
             UpdatecoinsUI();
             ManagerSync();
@@ -176,17 +195,19 @@ public class spin : MonoBehaviour
     public void RedBet()
     {
         if (bet != 1 && !isSpinning)
-        { 
-        bet--;
-        UpdatecoinsUI();
-        ManagerSync() ;
+        {
+            sfx.PlayOneShot(nappi);
+            bet--;
+            UpdatecoinsUI();
+            ManagerSync();
         }
     }
 
     public void kultaP() //lisä rahaa tarvittaessa 
     {
-        if( kultaPossu > 0 && !isSpinning)
+        if (kultaPossu > 0 && !isSpinning)
         {
+            sfx.PlayOneShot(kultaPossuSound);
             coins += 25;
             kultaPossu--;
             UpdatecoinsUI();
@@ -373,5 +394,5 @@ public class spin : MonoBehaviour
         {"Line21", new[] {1,0,0,0,1}  }, //ylösalas sled
     };
 
-    
+
 }
