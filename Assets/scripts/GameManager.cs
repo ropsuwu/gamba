@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
 
     public int coins = 100;
     public int freeSpins;
-    public int bet = 1;
+    public int bet = 2;
     public int kultaPossu = 3;
     public float musicVol = 0.5f;
     public float sfxVol = 0.5f;

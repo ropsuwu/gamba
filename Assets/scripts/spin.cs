@@ -1,8 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
-using System.Threading;
-using UnityEngine.U2D;
+
 
 
 
@@ -95,7 +94,7 @@ public class spin : MonoBehaviour
         }
         else
         {
-            coins -= 2 * bet; //vedon vähennys
+            coins -= bet; //vedon vähennys
         }
 
         Reel.Symbol symbol;
@@ -107,8 +106,7 @@ public class spin : MonoBehaviour
             symbol = reels[i].reelstrip[stops[i]];
             spins.Add(StartCoroutine(reels[i].SpinTo(symbol, 1, 0.8f + i * 0.15f)));
         }
-        foreach (var s in spins) yield return s;
-
+        
         Reel.Symbol[,] grid = new Reel.Symbol[5, 3];
 
         for (int i = 0;i < 5;i++)
@@ -160,7 +158,7 @@ public class spin : MonoBehaviour
             }
         }
         Debug.Log(totalWin);
-        coins += totalWin * bet;
+        coins += totalWin * bet / 2;
         if (longestWild == 3)
         {
             freeSpins += 3;
@@ -175,15 +173,21 @@ public class spin : MonoBehaviour
             Debug.Log("BONUS TIME");
         }
 
+
+        ManagerSync();
+        foreach (var s in spins) yield return s;
+
+
         if (longestWild >= 3 || totalWin != 0)
         {
+            sfx.PlayOneShot(win);
             if (longestWild == 3)
             {
                 StartCoroutine(ShowWinMessage("3 ilmaispyoraytsta!"));
             }
             else if (longestWild == 4)
             {
-                StartCoroutine(ShowWinMessage("4 ilmaispyoraytsta!"));
+                StartCoroutine(ShowWinMessage("5 ilmaispyoraytsta!"));
             }
             else if (longestWild == 5)
             {
@@ -191,89 +195,15 @@ public class spin : MonoBehaviour
             }
             else
             {
-                StartCoroutine(ShowWinMessage($"Voitit {totalWin * bet} !"));
+                StartCoroutine(ShowWinMessage($"Voitit {totalWin * bet / 2} !"));
             }
+
         }
-
-
-        /*LineResult result;
-        result = RollLineResult();
-
-        if (result != LineResult.Lose) //Tulosten käsittely
+        else
         {
-            List<string> lines = new List<string>(paylineShapes.Keys);
-            int riInt = Random.Range(0, lines.Count);
-            string winningLine = lines[riInt];
-
-
-            if (result == LineResult.Wild3)
-            {
-                
-                freeSpins += 3;
-                Debug.Log("3 ilmaiskierosta");
-                
-            }
-            else if (result == LineResult.Wild4)
-            {
-                
-                freeSpins += 5;
-                Debug.Log("5 ilmaiskierrosa");
-                
-            }
-            else if (result == LineResult.Wild5)
-            {
-                
-                Debug.Log("BONUS");
-                
-            }
-            else
-            {
-                coins += linePayouts[result] * bet;
-                Debug.Log($"{winningLine}, {result}, +{linePayouts[result] * bet}"); //näyttää logissa voitto
-                
-            }
-
-            //Näytetään voitto reeleillä
-            var (symbol, count) = resultInfo[result];
-            int[] lineShape = paylineShapes[winningLine];
-
-            var spins = new List<Coroutine>();
-            for (int i = 0; i < reels.Length; i++)
-            {
-                Reel.Symbol reelTarget;
-                int row = 1;
-
-                if (i < count)
-                {
-                    reelTarget = symbol;
-                    row = lineShape[i];
-                }
-                else
-                {
-                    reelTarget = (Reel.Symbol)Random.Range(0, 8);
-                }
-                spins.Add(StartCoroutine(reels[i].SpinTo(reelTarget, row, 0.8f + i * 0.15f)));
-
-            }
-            foreach (var s in spins) yield return s; //odotetaan että kaikki pysähtyy
-
-            winLineDrawer.ShowLine(lineShape, 2f); //näytetään voitto linjka
-            sfx.PlayOneShot(win);
-
-            if (result == LineResult.Wild3) StartCoroutine(ShowWinMessage("3 Ilmaiskierrosta!"));
-            else if (result == LineResult.Wild4) StartCoroutine(ShowWinMessage("5 Ilmaiskierrosta!"));
-            else if (result == LineResult.Wild5) StartCoroutine(ShowWinMessage("Bonuspeli!"));
-            else StartCoroutine(ShowWinMessage($"Voitit {linePayouts[result] * bet} !"));
-        }
-        else //Hävio pyöräytys: Otetaan satunnaiset kuvat.
-        {
-            var spins = new List<Coroutine>();
-            for (int i = 0; i < reels.Length; i++)
-                spins.Add(StartCoroutine(reels[i].SpinTo((Reel.Symbol)Random.Range(0, 8), 1, 0.8f + i * 0.15f)));
-            foreach (var s in spins) yield return s;
             StartCoroutine(ShowWinMessage("Havisit!"));
             sfx.PlayOneShot(lose);
-        } */
+        }
 
         isSpinning = false;
         Debug.Log($"Koliket: {coins}, ilmaiskierkoste: {freeSpins}");
@@ -288,6 +218,7 @@ public class spin : MonoBehaviour
         {
             sfx.PlayOneShot(nappi);
             bet++;
+            bet++;
             UpdatecoinsUI();
             ManagerSync();
         }
@@ -295,9 +226,10 @@ public class spin : MonoBehaviour
 
     public void RedBet()
     {
-        if (bet != 1 && !isSpinning)
+        if (bet > 2 && !isSpinning)
         {
             sfx.PlayOneShot(nappi);
+            bet--;
             bet--;
             UpdatecoinsUI();
             ManagerSync();
@@ -324,21 +256,6 @@ public class spin : MonoBehaviour
         GameManager.manager.kultaPossu = kultaPossu;
     }
 
-    LineResult RollLineResult()
-    {
-        float total = 0f;
-        foreach (var odds in lineOdds.Values) total += odds; //Otetaan koko tulosten mahd. summa 
-
-        float roll = Random.value * total; //Otetaan satunnainen tulos
-        float cumulative = 0f;
-        foreach (var kvp in lineOdds) //kvp = KeyValuePair
-        {
-            cumulative += kvp.Value; //kvp.Value = mahdollisuus 
-            if (roll < cumulative) return kvp.Key; //kvp.Key = Mikä symbooli ja määrä esim LineResult.Cherry3
-        }
-        return LineResult.Lose;
-    }
-
 
 
     //Alla on Dictionaryt liittyen symboleihin ja voittolinjoihin
@@ -357,44 +274,6 @@ public class spin : MonoBehaviour
         Wild3, Wild4, Wild5
     }
 
-
-    private readonly Dictionary<LineResult, float> lineOdds = new()
-    {
-        //Kaikki mahdollisuudet jokaiselle lopputulokselle. Iso numero yleinen. Pieni numero harvinainen.
-        { LineResult.Lose, 1.81f },
-
-        { LineResult.Cherry3, 0.070f },
-        { LineResult.Cherry4, 0.024f },
-        { LineResult.Cherry5, 0.005f },
-
-        { LineResult.Plum3, 0.058f },
-        { LineResult.Plum4, 0.019f },
-        { LineResult.Plum5, 0.004f },
-
-        { LineResult.Lemon3, 0.048f },
-        { LineResult.Lemon4, 0.015f },
-        { LineResult.Lemon5, 0.003f },
-
-        { LineResult.Orange3, 0.038f },
-        { LineResult.Orange4, 0.012f },
-        { LineResult.Orange5, 0.0022f },
-
-        { LineResult.Grapes3, 0.030f },
-        { LineResult.Grapes4, 0.009f },
-        { LineResult.Grapes5, 0.0016f },
-
-        { LineResult.Melon3, 0.023f },
-        { LineResult.Melon4, 0.007f },
-        { LineResult.Melon5, 0.0012f },
-
-        { LineResult.Diamond3, 0.017f },
-        { LineResult.Diamond4, 0.005f },
-        { LineResult.Diamond5, 0.0008f },
-
-        { LineResult.Wild3, 0.011f },
-        { LineResult.Wild4, 0.003f },
-        { LineResult.Wild5, 0.0004f },
-    };
 
 
     private readonly Dictionary<LineResult, int> linePayouts = new() //Voitto määrä
