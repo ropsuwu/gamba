@@ -4,7 +4,7 @@ using UnityEngine;
 public class Reel : MonoBehaviour
 {
     //Kulmat jossa kuva tulee reelin keskelle
-    readonly float[] angles = { 12.2f, 34.7f, 57.2f, 79.7f, 102.2f, 124.7f, 147.2f, 169.7f, 192.2f, 214.7f, 237.2f, 259.7f, 282.2f, 304.7f, 327.2f, 349.7f };
+    public readonly float[] angles = { 12.2f, 34.7f, 57.2f, 79.7f, 102.2f, 124.7f, 147.2f, 169.7f, 192.2f, 214.7f, 237.2f, 259.7f, 282.2f, 304.7f, 327.2f, 349.7f };
 
     public enum Symbol //Jokainen symbooli reeleissä.
     {
@@ -18,7 +18,7 @@ public class Reel : MonoBehaviour
         Wild
     }
 
-    readonly Symbol[] reelstrip = new Symbol[] //Symboolien järjestys reeleissä. KUVAKKEET OVAT MUUTTUNEET EIVÄT MATCHAA OIKEITA KUVIA IGNORE
+    public readonly Symbol[] reelstrip = new Symbol[] //Symboolien järjestys reeleissä. KUVAKKEET OVAT MUUTTUNEET EIVÄT MATCHAA OIKEITA KUVIA IGNORE
     {
     Symbol.Wild,Symbol.Grapes,Symbol.Diamond,Symbol.Melon,Symbol.Orange,Symbol.Plum,Symbol.Lemon,Symbol.Cherry,
     Symbol.Wild,Symbol.Grapes,Symbol.Diamond,Symbol.Melon,Symbol.Orange,Symbol.Plum,Symbol.Lemon,Symbol.Cherry,

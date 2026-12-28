@@ -81,7 +81,7 @@ public class spin : MonoBehaviour
 
     IEnumerator DoSpin()
     {
-
+        
         isSpinning = true;
         winLineDrawer.Hide();
         sfx.PlayOneShot(LeverSound);
@@ -96,7 +96,29 @@ public class spin : MonoBehaviour
             coins -= bet; //vedon vähennys
         }
 
-        LineResult result;
+        Reel.Symbol symbol;
+        int[] stops = new int[5];
+        var spins = new List<Coroutine>();
+        for (int i = 0; i < 5; i++)
+        {
+            stops[i] = Random.Range(0, 8);
+            symbol = reels[i].reelstrip[stops[i]];
+            spins.Add(StartCoroutine(reels[i].SpinTo(symbol, 1, 0.8f + i * 0.15f)));
+        }
+        foreach (var s in spins) yield return s;
+
+        for (int i = 0;i < 5;i++)
+        {
+            Reel.Symbol top;
+            Reel.Symbol middle;
+            Reel.Symbol bottom;
+            top = reels[i].reelstrip[(stops[i] + 1 ) % 8];
+            middle = reels[i].reelstrip[stops[i]];
+            bottom = reels[i].reelstrip[(stops[i] + 7) % 8];
+            Debug.Log($"{top}, {middle}, {bottom}");
+        }
+
+        /*LineResult result;
         result = RollLineResult();
 
         if (result != LineResult.Lose) //Tulosten käsittely
@@ -173,7 +195,7 @@ public class spin : MonoBehaviour
             foreach (var s in spins) yield return s;
             StartCoroutine(ShowWinMessage("Havisit!"));
             sfx.PlayOneShot(lose);
-        }
+        } */
 
         isSpinning = false;
         Debug.Log($"Koliket: {coins}, ilmaiskierkoste: {freeSpins}");
