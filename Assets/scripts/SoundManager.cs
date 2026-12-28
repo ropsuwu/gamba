@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 
 public class SoundManager : MonoBehaviour
 {
@@ -12,7 +12,8 @@ public class SoundManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        musicSlider.value = GameManager.manager.musicVol;
+        sfxSlider.value = GameManager.manager.sfxVol;
     }
 
     // Update is called once per frame
@@ -20,4 +21,16 @@ public class SoundManager : MonoBehaviour
     {
         
     }
+
+    public void SetMusic()
+    {
+        GameManager.manager.musicVol = musicSlider.value;
+        GameManager.manager.GetComponent<AudioSource>().volume = sfxSlider.value;
+    }
+
+    public void SetSFX()
+    {
+        GameManager.manager.sfxVol = sfxSlider.value;
+    }
+
 }

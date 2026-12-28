@@ -29,7 +29,7 @@ public class MenuControl : MonoBehaviour
 
     public void MainMenu()
     {
-        GameManager.manager.Save();
+        
         SceneManager.LoadScene("MainMenu");
     }
 

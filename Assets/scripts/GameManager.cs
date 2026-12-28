@@ -12,7 +12,8 @@ public class GameManager : MonoBehaviour
     public int freeSpins;
     public int bet = 1;
     public int kultaPossu = 3;
-
+    public float musicVol = 0.5f;
+    public float sfxVol = 0.5f;
     private void Awake()
     {
         if (manager == null) //Onko manageria onlemassa. Jos ei ole niin tämä on manager, jota ei saa tuhota kun scene vaihtuu.

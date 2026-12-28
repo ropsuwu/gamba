@@ -31,6 +31,7 @@ public class spin : MonoBehaviour
         bet = GameManager.manager.bet;
         freeSpins = GameManager.manager.freeSpins;
         kultaPossu = GameManager.manager.kultaPossu;
+        sfx.volume = GameManager.manager.sfxVol;
         UpdatecoinsUI();
     }
 
