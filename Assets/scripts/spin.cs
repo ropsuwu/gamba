@@ -95,7 +95,7 @@ public class spin : MonoBehaviour
         }
         else
         {
-            coins -= bet; //vedon vähennys
+            coins -= 2 * bet; //vedon vähennys
         }
 
         Reel.Symbol symbol;
@@ -126,6 +126,10 @@ public class spin : MonoBehaviour
             grid[i,2] = bottom;
         }
         var winningLines = new List<string>();
+
+        int totalWin = 0;
+        int longestWild = 0;
+
         foreach (var line in paylineShapes)
         {
             int count = 0;
@@ -133,17 +137,65 @@ public class spin : MonoBehaviour
             Reel.Symbol first = grid[0, shape[0]];
 
 
-            while (count < 5 && grid[count, shape[count]] == first)
+            while (count < 5 && grid[count, shape[count]] == first) //lasketaan kuinka monta samaa on peräkkäin
             {
                 count++;
             }
 
-            if (count >= 3)
+            if (count >= 3) //jos samoja on 3 tai enemmän ne pystytään ilmoittamaan ja lisäämään listaan. symbolit ja voittolinjat.
             {
+                if(first == Reel.Symbol.Wild && count > longestWild)
+                {
+                    longestWild = count;
+                }
+                foreach(var entry in resultInfo)
+                {
+                    if(entry.Value.symbol == first && entry.Value.count == count)
+                    {
+                        totalWin += linePayouts[entry.Key];
+                    }
+                }
                 Debug.Log($"{first},{count}, {line.Key}");
                 winningLines.Add(line.Key);
             }
         }
+        Debug.Log(totalWin);
+        coins += totalWin * bet;
+        if (longestWild == 3)
+        {
+            freeSpins += 3;
+        }
+        else if (longestWild == 4)
+        {
+            freeSpins += 5;
+        }
+
+        else if (longestWild == 5)
+        {
+            Debug.Log("BONUS TIME");
+        }
+
+        if (longestWild >= 3 || totalWin != 0)
+        {
+            if (longestWild == 3)
+            {
+                StartCoroutine(ShowWinMessage("3 ilmaispyoraytsta!"));
+            }
+            else if (longestWild == 4)
+            {
+                StartCoroutine(ShowWinMessage("4 ilmaispyoraytsta!"));
+            }
+            else if (longestWild == 5)
+            {
+                StartCoroutine(ShowWinMessage("Bonuspeli!"));
+            }
+            else
+            {
+                StartCoroutine(ShowWinMessage($"Voitit {totalWin * bet} !"));
+            }
+        }
+
+
         /*LineResult result;
         result = RollLineResult();
 
