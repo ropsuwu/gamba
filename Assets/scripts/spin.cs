@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
+using System.Threading;
+using UnityEngine.U2D;
 
 
 
@@ -107,8 +109,11 @@ public class spin : MonoBehaviour
         }
         foreach (var s in spins) yield return s;
 
+        Reel.Symbol[,] grid = new Reel.Symbol[5, 3];
+
         for (int i = 0;i < 5;i++)
         {
+            
             Reel.Symbol top;
             Reel.Symbol middle;
             Reel.Symbol bottom;
@@ -116,8 +121,29 @@ public class spin : MonoBehaviour
             middle = reels[i].reelstrip[stops[i]];
             bottom = reels[i].reelstrip[(stops[i] + 7) % 8];
             Debug.Log($"{top}, {middle}, {bottom}");
+            grid[i,0] = top;
+            grid[i,1] = middle;
+            grid[i,2] = bottom;
         }
+        var winningLines = new List<string>();
+        foreach (var line in paylineShapes)
+        {
+            int count = 0;
+            int[] shape = line.Value;
+            Reel.Symbol first = grid[0, shape[0]];
 
+
+            while (count < 5 && grid[count, shape[count]] == first)
+            {
+                count++;
+            }
+
+            if (count >= 3)
+            {
+                Debug.Log($"{first},{count}, {line.Key}");
+                winningLines.Add(line.Key);
+            }
+        }
         /*LineResult result;
         result = RollLineResult();
 

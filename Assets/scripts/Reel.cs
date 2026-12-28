@@ -18,7 +18,7 @@ public class Reel : MonoBehaviour
         Wild
     }
 
-    public readonly Symbol[] reelstrip = new Symbol[] //Symboolien järjestys reeleissä. KUVAKKEET OVAT MUUTTUNEET EIVÄT MATCHAA OIKEITA KUVIA IGNORE
+    public readonly Symbol[] reelstrip = new Symbol[] //Symboolien järjestys reeleissä. KUVAKKEET OVAT MUUTTUNEET EIVÄT MATCHAA OIKEITA KUVIA IGNORE grapes = banannin
     {
     Symbol.Wild,Symbol.Grapes,Symbol.Diamond,Symbol.Melon,Symbol.Orange,Symbol.Plum,Symbol.Lemon,Symbol.Cherry,
     Symbol.Wild,Symbol.Grapes,Symbol.Diamond,Symbol.Melon,Symbol.Orange,Symbol.Plum,Symbol.Lemon,Symbol.Cherry,
