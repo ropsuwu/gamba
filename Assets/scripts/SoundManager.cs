@@ -25,12 +25,21 @@ public class SoundManager : MonoBehaviour
     public void SetMusic()
     {
         GameManager.manager.musicVol = musicSlider.value;
-        GameManager.manager.GetComponent<AudioSource>().volume = sfxSlider.value;
+        GameManager.manager.GetComponent<AudioSource>().volume = musicSlider.value;
     }
 
     public void SetSFX()
     {
         GameManager.manager.sfxVol = sfxSlider.value;
     }
+    
+    public void defaultLevel()
+    {
+        GameManager.manager.sfxVol = sfxSlider.value;
+        GameManager.manager.musicVol = musicSlider.value;
+        GameManager.manager.GetComponent<AudioSource>().volume = musicSlider.value;
+        sfxSlider.value = 0.5f;
+        musicSlider.value = 0.5f;
 
+    }
 }
