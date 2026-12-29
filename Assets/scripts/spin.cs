@@ -16,7 +16,7 @@ public class spin : MonoBehaviour
     bool isSpinning = false;
     public TMPro.TextMeshProUGUI coinsText;
     public TMPro.TextMeshProUGUI kultaPossuText;
-    public WinLineDrawer winLineDrawer;
+    public WinLineDrawer[] winLineDrawers;
     public Lever lever;
     public AudioSource sfx;
     public AudioClip LeverSound;
@@ -84,7 +84,11 @@ public class spin : MonoBehaviour
     {
         
         isSpinning = true;
-        winLineDrawer.Hide();
+        foreach (var drawer in winLineDrawers)
+        {
+            drawer.Hide();
+
+        }
         sfx.PlayOneShot(LeverSound);
         UpdatecoinsUI();
 
@@ -177,9 +181,14 @@ public class spin : MonoBehaviour
         ManagerSync();
         foreach (var s in spins) yield return s;
 
+        for (int i = 0; i < winningLines.Count; i++)
+        {
+            winLineDrawers[i].ShowLine(paylineShapes[winningLines[i]], 2f); //piirtää jokaisen voittolijnjan
+        }
 
         if (longestWild >= 3 || totalWin != 0)
         {
+            
             sfx.PlayOneShot(win);
             if (longestWild == 3)
             {
@@ -241,7 +250,7 @@ public class spin : MonoBehaviour
         if (kultaPossu > 0 && !isSpinning)
         {
             sfx.PlayOneShot(kultaPossuSound);
-            coins += 25;
+            coins += 50;
             kultaPossu--;
             UpdatecoinsUI();
             ManagerSync();

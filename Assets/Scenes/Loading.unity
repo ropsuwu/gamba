@@ -438,8 +438,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   coins: 100
   freeSpins: 0
-  bet: 1
+  bet: 2
   kultaPossu: 3
+  musicVol: 0.5
+  sfxVol: 0.5
 --- !u!4 &1480116610
 Transform:
   m_ObjectHideFlags: 0
