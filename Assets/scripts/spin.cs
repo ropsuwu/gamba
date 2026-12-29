@@ -192,11 +192,11 @@ public class spin : MonoBehaviour
             sfx.PlayOneShot(win);
             if (longestWild == 3)
             {
-                StartCoroutine(ShowWinMessage("3 ilmaispyoraytsta!"));
+                StartCoroutine(ShowWinMessage("3 ilmaispyoraytysta!"));
             }
             else if (longestWild == 4)
             {
-                StartCoroutine(ShowWinMessage("5 ilmaispyoraytsta!"));
+                StartCoroutine(ShowWinMessage("5 ilmaispyoraytysta!"));
             }
             else if (longestWild == 5)
             {
@@ -223,7 +223,7 @@ public class spin : MonoBehaviour
     //Panoksen nosto ja lasku
     public void IncBet()
     {
-        if (!isSpinning)
+        if (!isSpinning && freeSpins == 0)
         {
             sfx.PlayOneShot(nappi);
             bet++;
@@ -235,7 +235,7 @@ public class spin : MonoBehaviour
 
     public void RedBet()
     {
-        if (bet > 2 && !isSpinning)
+        if (bet > 2 && !isSpinning && freeSpins == 0)
         {
             sfx.PlayOneShot(nappi);
             bet--;
