@@ -93,7 +93,7 @@ public class spin : MonoBehaviour
     {
         
         isSpinning = true;
-        foreach (var drawer in winLineDrawers)
+        foreach (var drawer in winLineDrawers) //piilotetaan kaikki voittolinja piirtäjät
         {
             drawer.Hide();
 
@@ -111,16 +111,16 @@ public class spin : MonoBehaviour
         }
 
         Reel.Symbol symbol;
-        int[] stops = new int[5];
-        var spins = new List<Coroutine>();
+        int[] stops = new int[5]; //tehdään array kaikille reelien pysähdys paikoille
+        var spins = new List<Coroutine>(); //tehdään lista kaikista Oikeista paikoista
         for (int i = 0; i < 5; i++)
         {
             stops[i] = Random.Range(0, 8);
-            symbol = reels[i].reelstrip[stops[i]];
-            spins.Add(StartCoroutine(reels[i].SpinTo(symbol, 1, 0.8f + i * 0.15f)));
+            symbol = reels[i].reelstrip[stops[i]];  //symbooli saadaan reelien sattunnaisesta pysähtyneestä paikasta
+            spins.Add(StartCoroutine(reels[i].SpinTo(symbol, 1, 0.8f + i * 0.15f))); //Siirretään se ns. oikeaan paikkaan ja lisätään se oikeiden paikkojen listaan
         }
         
-        Reel.Symbol[,] grid = new Reel.Symbol[5, 3];
+        Reel.Symbol[,] grid = new Reel.Symbol[5, 3]; //2d array josta löytyy reelit (5) ja rivit (3)
 
         for (int i = 0;i < 5;i++)
         {
@@ -128,20 +128,20 @@ public class spin : MonoBehaviour
             Reel.Symbol top;
             Reel.Symbol middle;
             Reel.Symbol bottom;
-            top = reels[i].reelstrip[(stops[i] + 1 ) % 8];
-            middle = reels[i].reelstrip[stops[i]];
-            bottom = reels[i].reelstrip[(stops[i] + 7) % 8];
+            top = reels[i].reelstrip[(stops[i] + 1 ) % 8]; //ylin kun menemme yhden etenepäin joka on 0
+            middle = reels[i].reelstrip[stops[i]];  //keskimmäisen symboolin paikka relissä joka on 1
+            bottom = reels[i].reelstrip[(stops[i] + 7) % 8];  //mennään ympärin kohtaan 2
             Debug.Log($"{top}, {middle}, {bottom}");
             grid[i,0] = top;
             grid[i,1] = middle;
             grid[i,2] = bottom;
         }
-        var winningLines = new List<string>();
+        var winningLines = new List<string>();  //listataan kaikki voittavat linjat
 
         int totalWin = 0;
         int longestWild = 0;
 
-        foreach (var line in paylineShapes)
+        foreach (var line in paylineShapes) //käydään kaikki linjat läpi paylineshapeistä ja verrataan
         {
             int count = 0;
             int[] shape = line.Value;
@@ -235,7 +235,7 @@ public class spin : MonoBehaviour
 
 
     //Nappulat rahakoneessa.
-    public void IncBet()
+    public void IncBet() //nostaa panosta
     {
         if (!isSpinning && freeSpins == 0)
         {
@@ -247,7 +247,7 @@ public class spin : MonoBehaviour
         }
     }
 
-    public void RedBet()
+    public void RedBet()  //vähentää panosta
     {
         if (bet > 2 && !isSpinning && freeSpins == 0)
         {
@@ -271,7 +271,7 @@ public class spin : MonoBehaviour
         }
     }
 
-    public void MaxBet()
+    public void MaxBet() //täys panos
     {
         if (!isSpinning && freeSpins == 0 && coins >= 2)
         {
@@ -282,7 +282,7 @@ public class spin : MonoBehaviour
         }
     }
 
-    public void MinBet()
+    public void MinBet() //vähinmäis panos eli 2
     {
         if(bet > 2 && !isSpinning && freeSpins==0)
         {
