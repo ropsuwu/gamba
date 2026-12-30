@@ -259,7 +259,7 @@ public class spin : MonoBehaviour
         }
     }
 
-    public void kultaP() //lisä rahaa tarvittaessa 
+    public void KultaP() //lisä rahaa tarvittaessa 
     {
         if (kultaPossu > 0 && !isSpinning)
         {
