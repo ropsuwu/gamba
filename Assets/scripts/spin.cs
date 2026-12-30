@@ -55,10 +55,18 @@ public class spin : MonoBehaviour
             lever.Pull();
             StartCoroutine(DoSpin());
         }
-        else if (bet <= coins)
+        else if (bet <= coins && bet >= 2)
         {
             lever.Pull();
             StartCoroutine(DoSpin());
+        }
+        else if (coins <= 1 && kultaPossu > 0)
+        {
+            StartCoroutine(ShowWinMessage("Kultapossu antaa rahaa"));
+        }
+        else if (coins <= 1 && kultaPossu == 0)
+        {
+            StartCoroutine(ShowWinMessage("Konkurssi!"));
         }
         else
         {
@@ -212,15 +220,20 @@ public class spin : MonoBehaviour
         {
             StartCoroutine(ShowWinMessage("Havisit!"));
             sfx.PlayOneShot(lose);
+            if (bet > coins)
+            {
+                bet = 2;
+            }
         }
 
         isSpinning = false;
         Debug.Log($"Koliket: {coins}, ilmaiskierkoste: {freeSpins}");
         ManagerSync();
+        
     }
 
 
-    //Panoksen nosto ja lasku
+    //Nappulat rahakoneessa.
     public void IncBet()
     {
         if (!isSpinning && freeSpins == 0)
@@ -256,6 +269,31 @@ public class spin : MonoBehaviour
             ManagerSync();
         }
     }
+
+    public void MaxBet()
+    {
+        if (!isSpinning && freeSpins == 0)
+        {
+            sfx.PlayOneShot(nappi);
+            bet = coins;
+            UpdatecoinsUI();
+            ManagerSync() ;
+        }
+    }
+
+    public void MinBet()
+    {
+        if(bet > 2 && !isSpinning && freeSpins==0)
+        {
+            sfx.PlayOneShot(nappi);
+            bet = 2;
+            UpdatecoinsUI() ;
+            ManagerSync() ;
+        }
+    }
+
+
+
 
     void ManagerSync()
     {
