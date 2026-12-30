@@ -2477,6 +2477,7 @@ MonoBehaviour:
   kultaPossu: 3
   coinsText: {fileID: 1863750277}
   kultaPossuText: {fileID: 1159976093}
+  returnPercStat: {fileID: 1317345517}
   winLineDrawers:
   - {fileID: 795769532}
   - {fileID: 1120058095}
@@ -2864,7 +2865,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 537339100}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 500187867}
+        m_TargetAssemblyTypeName: spin, Assembly-CSharp
+        m_MethodName: CheckRP
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &537339100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5703,7 +5716,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 938062844}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 500187867}
+        m_TargetAssemblyTypeName: spin, Assembly-CSharp
+        m_MethodName: Exit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &938062844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7819,7 +7844,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SIMULATED SPINS RESULTS
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -7885,7 +7910,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -319.0796, w: -64.067184}
+  m_margin: {x: 0, y: 0, z: -180.37683, w: -181.89001}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

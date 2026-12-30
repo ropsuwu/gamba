@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine.SceneManagement;
+using UnityEditor.Rendering.Universal.ShaderGraph;
 
 
 
@@ -10,15 +11,19 @@ public class spin : MonoBehaviour
 {
     public int coins = 100;
     public Reel[] reels; //sisältää reelit
-    public int bet = 1;
+    public int bet = 2;
     public int freeSpins = 0;
     public int kultaPossu = 3;
 
     bool isSpinning = false;
     public TMPro.TextMeshProUGUI coinsText;
     public TMPro.TextMeshProUGUI kultaPossuText;
+    public TMPro.TextMeshProUGUI returnPercStat;
+
     public WinLineDrawer[] winLineDrawers;
+
     public Lever lever;
+
     public AudioSource sfx;
     public AudioClip LeverSound;
     public AudioClip kultaPossuSound;
@@ -89,9 +94,16 @@ public class spin : MonoBehaviour
         UpdatecoinsUI();
     }
 
+    IEnumerator ShowTestResult(string message)
+    {
+        returnPercStat.text = message;
+        yield return new WaitForSeconds(5);
+        returnPercStat.text = $"";
+    }
+
     IEnumerator DoSpin()
     {
-        
+        returnPercStat.text = "";
         isSpinning = true;
         foreach (var drawer in winLineDrawers) //piilotetaan kaikki voittolinja piirtäjät
         {
@@ -112,12 +124,12 @@ public class spin : MonoBehaviour
 
         Reel.Symbol symbol;
         int[] stops = new int[5]; //tehdään array kaikille reelien pysähdys paikoille
-        var spins = new List<Coroutine>(); //tehdään lista kaikista Oikeista paikoista
+        var spins = new List<Coroutine>(); //sisältää spin aniaamtiont
         for (int i = 0; i < 5; i++)
         {
             stops[i] = Random.Range(0, 8);
             symbol = reels[i].reelstrip[stops[i]];  //symbooli saadaan reelien sattunnaisesta pysähtyneestä paikasta
-            spins.Add(StartCoroutine(reels[i].SpinTo(symbol, 1, 0.8f + i * 0.15f))); //Siirretään se ns. oikeaan paikkaan ja lisätään se oikeiden paikkojen listaan
+            spins.Add(StartCoroutine(reels[i].SpinTo(symbol, 1, 0.8f + i * 0.15f))); //animaatio aloitetaan ja lisätään se listaan
         }
         
         Reel.Symbol[,] grid = new Reel.Symbol[5, 3]; //2d array josta löytyy reelit (5) ja rivit (3)
@@ -130,7 +142,7 @@ public class spin : MonoBehaviour
             Reel.Symbol bottom;
             top = reels[i].reelstrip[(stops[i] + 1 ) % 8]; //ylin kun menemme yhden etenepäin joka on 0
             middle = reels[i].reelstrip[stops[i]];  //keskimmäisen symboolin paikka relissä joka on 1
-            bottom = reels[i].reelstrip[(stops[i] + 7) % 8];  //mennään ympärin kohtaan 2
+            bottom = reels[i].reelstrip[(stops[i] + 7) % 8];  //mennään yhden taksee päin stripillä
             Debug.Log($"{top}, {middle}, {bottom}");
             grid[i,0] = top;
             grid[i,1] = middle;
@@ -187,7 +199,7 @@ public class spin : MonoBehaviour
         }
 
 
-        ManagerSync();
+        ManagerSync(); //Jos painaa esc niin ei menetä eikä saa rahaa
         foreach (var s in spins) yield return s;
 
         for (int i = 0; i < winningLines.Count; i++)
@@ -232,6 +244,100 @@ public class spin : MonoBehaviour
         ManagerSync();
         
     }
+
+
+    public void CheckRP()  //MILJOONA NAPPULA. Antaa minulle ainakin alustavasti n. 90-91% paikkeilla palautus määrää.
+    {
+        StopAllCoroutines();
+        sfx.PlayOneShot(nappi);
+        if (!isSpinning)
+        {
+            int spent = 0, won = 0, free = 0, testBet = 2;
+            for (int i = 0; i < 1000000; i++)
+            {
+                if (free > 0)
+                {
+                    free--;
+                }
+                else
+                { spent += testBet; }
+
+
+                int[] stops = new int[5]; //tehdään array kaikille reelien pysähdys paikoille
+                for (int k = 0; k < 5; k++)
+                {
+                    stops[k] = Random.Range(0, 8);
+                }
+
+                Reel.Symbol[,] grid = new Reel.Symbol[5, 3]; //2d array josta löytyy reelit (5) ja rivit (3)
+
+                for (int j = 0; j < 5; j++)
+                {
+
+                    Reel.Symbol top;
+                    Reel.Symbol middle;
+                    Reel.Symbol bottom;
+                    top = reels[j].reelstrip[(stops[j] + 1) % 8]; //ylin kun menemme yhden etenepäin joka on 0
+                    middle = reels[j].reelstrip[stops[j]];  //keskimmäisen symboolin paikka relissä joka on 1
+                    bottom = reels[j].reelstrip[(stops[j] + 7) % 8];  //mennään yhden taksee päin stripillä
+                    grid[j, 0] = top;
+                    grid[j, 1] = middle;
+                    grid[j, 2] = bottom;
+                }
+
+                int totalWin = 0;
+                int longestWild = 0;
+
+                foreach (var line in paylineShapes) //käydään kaikki linjat läpi paylineshapeistä ja verrataan
+                {
+                    int count = 0;
+                    int[] shape = line.Value;
+                    Reel.Symbol first = grid[0, shape[0]];
+
+
+                    while (count < 5 && grid[count, shape[count]] == first) //lasketaan kuinka monta samaa on peräkkäin
+                    {
+                        count++;
+                    }
+
+                    if (count >= 3) //jos samoja on 3 tai enemmän ne pystytään ilmoittamaan ja lisäämään listaan. symbolit ja voittolinjat.
+                    {
+                        if (first == Reel.Symbol.Wild && count > longestWild)
+                        {
+                            longestWild = count;
+                        }
+                        foreach (var entry in resultInfo)
+                        {
+                            if (entry.Value.symbol == first && entry.Value.count == count)
+                            {
+                                totalWin += linePayouts[entry.Key];
+                            }
+                        }
+                    }
+                }
+
+                won += totalWin * testBet / 2;
+                if (longestWild >= 3 || totalWin != 0)
+                {
+                    if (longestWild == 3)
+                    {
+                        free += 3;
+                    }
+                    else if (longestWild == 4)
+                    {
+                        free += 5;
+                    }
+
+                }
+            }
+            double returnP;
+            returnP = (double)won / spent * 100;
+            Debug.Log(returnP);
+            StartCoroutine(ShowTestResult($"Simulated 1mil times. Return: {returnP:F2}%"));
+        }
+    }
+
+
 
 
     //Nappulat rahakoneessa.
@@ -303,8 +409,18 @@ public class spin : MonoBehaviour
         }
     }
 
+    public void Exit()
+    {
+        if(!isSpinning)
+        {
+            sfx.PlayOneShot(nappi);
+            ManagerSync();
+            SceneManager.LoadScene("EndScreen");
+        }
+    }
 
-    void ManagerSync()
+
+    void ManagerSync() //sisältää tarvittavat tiedot tallennuksia ja näyttöjen vaihteluja varten
     {
         GameManager.manager.coins = coins;
         GameManager.manager.bet = bet;
