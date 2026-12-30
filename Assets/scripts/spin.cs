@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 
 
@@ -272,10 +273,10 @@ public class spin : MonoBehaviour
 
     public void MaxBet()
     {
-        if (!isSpinning && freeSpins == 0)
+        if (!isSpinning && freeSpins == 0 && coins >= 2)
         {
             sfx.PlayOneShot(nappi);
-            bet = coins;
+            bet = coins - coins % 2; //halutaan pysyä tasaluvuissa
             UpdatecoinsUI();
             ManagerSync() ;
         }
@@ -292,7 +293,15 @@ public class spin : MonoBehaviour
         }
     }
 
-
+    public void Info()
+    {
+        if(!isSpinning)
+        {
+            sfx.PlayOneShot(nappi);
+            ManagerSync();
+            SceneManager.LoadScene("Info");
+        }
+    }
 
 
     void ManagerSync()
