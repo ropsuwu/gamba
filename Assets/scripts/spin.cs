@@ -62,22 +62,22 @@ public class spin : MonoBehaviour
         }
         else if (coins <= 1 && kultaPossu > 0)
         {
-            StartCoroutine(ShowWinMessage("Kultapossu antaa rahaa"));
+            StartCoroutine(ShowWinMessage("Kultapossu gives money"));
         }
         else if (coins <= 1 && kultaPossu == 0)
         {
-            StartCoroutine(ShowWinMessage("Konkurssi!"));
+            StartCoroutine(ShowWinMessage("Bankrupt!"));
         }
         else
         {
-            StartCoroutine(ShowWinMessage("Laske panosta!"));
+            StartCoroutine(ShowWinMessage("Reduce bet!"));
         }
     }
 
 
     void UpdatecoinsUI()
     {
-        coinsText.text = $"kolikot: {coins}     PANOS: {bet}    ILMAISET: {freeSpins}";
+        coinsText.text = $"Money: {coins}     Bet: {bet}    Free Spins: {freeSpins}";
         kultaPossuText.text = $"x {kultaPossu}";
     }
 
@@ -200,25 +200,25 @@ public class spin : MonoBehaviour
             sfx.PlayOneShot(win);
             if (longestWild == 3)
             {
-                StartCoroutine(ShowWinMessage("3 ilmaispyoraytysta!"));
+                StartCoroutine(ShowWinMessage("3 Free spins!"));
             }
             else if (longestWild == 4)
             {
-                StartCoroutine(ShowWinMessage("5 ilmaispyoraytysta!"));
+                StartCoroutine(ShowWinMessage("5 Free spins!"));
             }
             else if (longestWild == 5)
             {
-                StartCoroutine(ShowWinMessage("Bonuspeli!"));
+                StartCoroutine(ShowWinMessage("Bonus game!"));
             }
             else
             {
-                StartCoroutine(ShowWinMessage($"Voitit {totalWin * bet / 2} !"));
+                StartCoroutine(ShowWinMessage($"You won: {totalWin * bet / 2} !"));
             }
 
         }
         else
         {
-            StartCoroutine(ShowWinMessage("Havisit!"));
+            StartCoroutine(ShowWinMessage("You lost!"));
             sfx.PlayOneShot(lose);
             if (bet > coins)
             {
