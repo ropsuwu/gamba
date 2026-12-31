@@ -38,7 +38,7 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Escape))
+        if(Input.GetKeyDown(KeyCode.Escape) && SceneManager.GetActiveScene().name == "SlotGame")
         {
             SceneManager.LoadScene("PauseMenu");
         }
@@ -77,7 +77,13 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    
+    public void ResetGame()
+    {
+        coins = 100;
+        freeSpins = 0;
+        bet = 2;
+        kultaPossu = 3;
+    }
 
 }
 

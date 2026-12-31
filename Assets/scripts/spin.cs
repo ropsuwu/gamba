@@ -2,8 +2,6 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine.SceneManagement;
-using UnityEditor.Rendering.Universal.ShaderGraph;
-
 
 
 
@@ -19,6 +17,8 @@ public class spin : MonoBehaviour
     public TMPro.TextMeshProUGUI coinsText;
     public TMPro.TextMeshProUGUI kultaPossuText;
     public TMPro.TextMeshProUGUI returnPercStat;
+    public ParticleSystem coinage;
+
 
     public WinLineDrawer[] winLineDrawers;
 
@@ -213,15 +213,20 @@ public class spin : MonoBehaviour
             sfx.PlayOneShot(win);
             if (longestWild == 3)
             {
-                StartCoroutine(ShowWinMessage("3 Free spins!"));
+                StartCoroutine(ShowWinMessage($"You won: {totalWin * bet / 2} and 3 Free spins!"));
             }
             else if (longestWild == 4)
             {
-                StartCoroutine(ShowWinMessage("5 Free spins!"));
+                StartCoroutine(ShowWinMessage($"You won: {totalWin * bet / 2} and 5 Free spins!"));
             }
             else if (longestWild == 5)
             {
                 StartCoroutine(ShowWinMessage("Bonus game!"));
+            }
+            else if (totalWin >= 100)
+            {
+                coinage.Play();
+                StartCoroutine(ShowWinMessage($"You won: {totalWin * bet / 2} !"));
             }
             else
             {
