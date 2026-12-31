@@ -211,6 +211,9 @@ public class spin : MonoBehaviour
         {
             
             sfx.PlayOneShot(win);
+            if (totalWin * bet /2 >= 100)
+            { coinage.Play(); }
+            
             if (longestWild == 3)
             {
                 StartCoroutine(ShowWinMessage($"You won: {totalWin * bet / 2} and 3 Free spins!"));
@@ -223,16 +226,11 @@ public class spin : MonoBehaviour
             {
                 StartCoroutine(ShowWinMessage("Bonus game!"));
             }
-            else if (totalWin >= 100)
-            {
-                coinage.Play();
-                StartCoroutine(ShowWinMessage($"You won: {totalWin * bet / 2} !"));
-            }
             else
             {
                 StartCoroutine(ShowWinMessage($"You won: {totalWin * bet / 2} !"));
             }
-
+            
         }
         else
         {
