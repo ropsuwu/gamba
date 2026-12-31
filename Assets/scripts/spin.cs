@@ -250,11 +250,11 @@ public class spin : MonoBehaviour
 
 
     public void CheckRP()  //MILJOONA NAPPULA. Antaa minulle ainakin alustavasti n. 90-91% paikkeilla palautus määrää.
-    {
-        StopAllCoroutines();
-        sfx.PlayOneShot(nappi);
+    { 
         if (!isSpinning)
         {
+            StopAllCoroutines();
+            sfx.PlayOneShot(nappi);
             int spent = 0, won = 0, free = 0, testBet = 2;
             for (int i = 0; i < 1000000; i++)
             {

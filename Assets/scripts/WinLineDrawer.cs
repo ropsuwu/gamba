@@ -12,7 +12,7 @@ public class WinLineDrawer : MonoBehaviour
 
     void Awake()
     {
-        rowPositions = new Vector3[5][];
+        rowPositions = new Vector3[5][]; //otetaan rivien paikat
         for (int r = 0; r < 5; r++)
         {
             rowPositions[r] = new Vector3[3];
