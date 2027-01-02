@@ -1304,6 +1304,7 @@ GameObject:
   - component: {fileID: 317110607}
   - component: {fileID: 317110609}
   - component: {fileID: 317110608}
+  - component: {fileID: 317110610}
   m_Layer: 5
   m_Name: card (2)
   m_TagString: Untagged
@@ -1368,6 +1369,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 317110606}
   m_CullTransparentMesh: 1
+--- !u!114 &317110610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317110606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27d02099345ff644d8de343e799a5dba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardFlip
 --- !u!1 &318569156
 GameObject:
   m_ObjectHideFlags: 0
@@ -2284,6 +2297,7 @@ GameObject:
   - component: {fileID: 425644400}
   - component: {fileID: 425644402}
   - component: {fileID: 425644401}
+  - component: {fileID: 425644403}
   m_Layer: 5
   m_Name: card (4)
   m_TagString: Untagged
@@ -2348,6 +2362,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 425644399}
   m_CullTransparentMesh: 1
+--- !u!114 &425644403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425644399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27d02099345ff644d8de343e799a5dba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardFlip
 --- !u!1 &453477377
 GameObject:
   m_ObjectHideFlags: 0
@@ -2627,6 +2653,7 @@ MonoBehaviour:
   bet: 2
   freeSpins: 0
   kultaPossu: 3
+  bonusPanel: {fileID: 2082313613}
   coinsText: {fileID: 1863750277}
   kultaPossuText: {fileID: 1159976093}
   returnPercStat: {fileID: 1317345517}
@@ -6626,6 +6653,7 @@ GameObject:
   - component: {fileID: 1061377701}
   - component: {fileID: 1061377703}
   - component: {fileID: 1061377702}
+  - component: {fileID: 1061377704}
   m_Layer: 5
   m_Name: card (1)
   m_TagString: Untagged
@@ -6690,6 +6718,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1061377700}
   m_CullTransparentMesh: 1
+--- !u!114 &1061377704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1061377700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27d02099345ff644d8de343e799a5dba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardFlip
 --- !u!1 &1084179017 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 69d30b4e267af1f418dce5da229e52a5, type: 3}
@@ -8554,6 +8594,7 @@ GameObject:
   - component: {fileID: 1350118795}
   - component: {fileID: 1350118797}
   - component: {fileID: 1350118796}
+  - component: {fileID: 1350118798}
   m_Layer: 5
   m_Name: king
   m_TagString: Untagged
@@ -8618,6 +8659,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1350118794}
   m_CullTransparentMesh: 1
+--- !u!114 &1350118798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350118794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27d02099345ff644d8de343e799a5dba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardFlip
 --- !u!1 &1439604297
 GameObject:
   m_ObjectHideFlags: 0
@@ -16717,6 +16770,7 @@ GameObject:
   - component: {fileID: 1998289507}
   - component: {fileID: 1998289509}
   - component: {fileID: 1998289508}
+  - component: {fileID: 1998289510}
   m_Layer: 5
   m_Name: card (3)
   m_TagString: Untagged
@@ -16781,6 +16835,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1998289506}
   m_CullTransparentMesh: 1
+--- !u!114 &1998289510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998289506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27d02099345ff644d8de343e799a5dba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardFlip
 --- !u!1 &2009666358
 GameObject:
   m_ObjectHideFlags: 0
@@ -17178,7 +17244,7 @@ GameObject:
   - component: {fileID: 2082313616}
   - component: {fileID: 2082313615}
   m_Layer: 5
-  m_Name: Panel
+  m_Name: bonusPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

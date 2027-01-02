@@ -12,6 +12,8 @@ public class spin : MonoBehaviour
     public int bet = 2;
     public int freeSpins = 0;
     public int kultaPossu = 3;
+    public GameObject bonusPanel;
+
 
     bool isSpinning = false;
     public TMPro.TextMeshProUGUI coinsText;
