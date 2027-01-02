@@ -199,7 +199,7 @@ public class spin : MonoBehaviour
         }
 
 
-        ManagerSync(); //Jos painaa esc niin ei menetä eikä saa rahaa
+        ManagerSync(); //Lopputulons on tallennettu niin esciä käyttäen ei voi "huijata"
         foreach (var s in spins) yield return s;
 
         for (int i = 0; i < winningLines.Count; i++)
@@ -303,7 +303,7 @@ public class spin : MonoBehaviour
                         count++;
                     }
 
-                    if (count >= 3) //jos samoja on 3 tai enemmän ne pystytään ilmoittamaan ja lisäämään listaan. symbolit ja voittolinjat.
+                    if (count >= 3) //jos samoja on 3 tai enemmän ne lasketaan.
                     {
                         if (first == Reel.Symbol.Wild && count > longestWild)
                         {

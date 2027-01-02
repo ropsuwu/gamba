@@ -45,8 +45,8 @@ public class Reel : MonoBehaviour
         float t = 0f;
         while (t < 1f)
         {
-            t += Time.deltaTime / duration; //hidas alussa ja lopussa nopea kekselä
-            float ease = t * t * (3f - 2f * t);
+            t += Time.deltaTime / duration; 
+            float ease = t * t * (3f - 2f * t); //hidas alussa ja lopussa nopea kekselä
             float x = Mathf.Lerp(startX, endX, ease);
             transform.eulerAngles = new Vector3(x, 180f, 0f);
             yield return null; //odotetaan seruaava farme

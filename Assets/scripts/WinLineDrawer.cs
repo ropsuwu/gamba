@@ -12,7 +12,7 @@ public class WinLineDrawer : MonoBehaviour
 
     void Awake()
     {
-        rowPositions = new Vector3[5][]; //otetaan rivien paikat
+        rowPositions = new Vector3[5][]; //otetaan rivien paikat ennen kuin reeelit pyörähtää jotta viivat eivät ilmesty jonnekkin minne niiden ei pitäisi esim. reelien alle.
         for (int r = 0; r < 5; r++)
         {
             rowPositions[r] = new Vector3[3];
@@ -31,7 +31,7 @@ public class WinLineDrawer : MonoBehaviour
         line.positionCount = shape.Length;
         Vector3 camPos = Camera.main.transform.position;
         for (int i = 0; i < shape.Length; i++)
-            line.SetPosition(i, Vector3.MoveTowards(rowPositions[i][shape[i]], camPos, pullForward));
+            line.SetPosition(i, Vector3.MoveTowards(rowPositions[i][shape[i]], camPos, pullForward)); //siirretään viivat lähemmäs cameraa, jotta viivat eivät ilmesty reelien sisälle ja ne näkyy paremmin
         
         line.enabled = true;
         StartCoroutine(HideAfter(duration));
